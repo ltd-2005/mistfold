@@ -448,6 +448,7 @@ function footer() {
   const fit = () => { word.style.fontSize = '100px'; const w = word.getBoundingClientRect().width, t = word.parentElement!.clientWidth; word.style.fontSize = (100 * t * .995 / w) + 'px'; };
   fit(); fontsReady().then(() => { fit(); ScrollTrigger.refresh(); }); new ResizeObserver(fit).observe($('#foot'));
   if (!motion) return;
+  gsap.fromTo('#footBg', { yPercent: -8, scale: 1.14 }, { yPercent: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '#foot', start: 'top bottom', end: 'bottom bottom', scrub: .6 } });
   enter('#word span', { yPercent: 110, rotate: 8, duration: 1.2, ease: 'expo.out', stagger: .04 }, '#word', .98);
 }
 

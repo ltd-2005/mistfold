@@ -114,3 +114,18 @@ Generate at: 16:9. The site needs this one as a **transparent PNG**: if your too
 Close foreground element only: the top rail and plain square balusters of a traditional Savoyard chalet balcony made of dark weathered larch, the same style as the balcony in 32-og-share.jpg, running straight across the full width of the bottom 22% of the frame, with a long wooden flower box of red geraniums and trailing ivy hanging on it. Seen from just behind the rail at standing eye height, 35 mm lens, rail perfectly horizontal, soft even daylight. Everything above the rail is pure flat white (#FFFFFF) so it can be cut out cleanly; if your tool supports transparency, make it transparent instead. Style: natural photograph, true colour, crisp edges. No people. Output: 16:9, 3840 x 2160 pixels, highest quality, PNG.
 Avoid: text, logos, watermarks, sparkle marks, shadows on the white area, background scenery, blur on the rail, AI artefacts.
 ```
+
+---
+
+### F1. footer (optional)
+Save as: `public/img/footer.jpg`  
+Used on: the footer, behind the address, contacts and the Mistfold wordmark. Until this file exists, the footer reuses H4 (night).  
+Generate at: 16:9.  
+Same place as: H1. Give H1 or H4 as the image reference.
+
+The footer text sits in two bands: four short columns across the **top 30%** of the frame, and the wordmark plus two lines of small print across the **bottom 25%**. Keep both bands calm and dark (plain night sky at the top, dark meadow at the bottom). The view itself should live in the middle band.
+
+```text
+The exact same view as the reference image, from the same tripod spot with the same framing: the same lake, the same jagged ridge and flat-topped massif, the same three chalets, fence, jetty and path, all in identical positions. Only the time of day changes. It is late blue hour, about 21:30 in late summer, the last moment before full night: the sky is a deep, even, starless-at-the-top navy from about #0C1622 at the top to a faint teal glow #1E3A44 just above the ridge, with only a few early stars low in the sky; the top 30% of the frame is plain dark sky with no Milky Way and no bright stars. The massif and ridge are dark silhouettes with a faint cool rim of light. The lake is still and holds a dim reflection of the glow. Warm amber light shines from the small windows of the three chalets and a small fire pit glows near the jetty; these lights sit in the middle band of the frame. The meadow in the bottom 25% of the frame is very dark and plain, almost black-green, with no bright detail. Camera: identical to the reference, long exposure look, clean and noise-free. Style: natural documentary landscape photography, true-to-life night colour, gentle contrast, believable as a real photograph, no AI teal-and-orange grading, no purple glow. No people anywhere. Output: 16:9, 3840 x 2160 pixels or larger, highest quality.
+Avoid: text, letters, signage, logos, watermarks, sparkle or star marks in the corners, borders, split or stitched panels, CGI look, oversaturation, HDR halos, vignetting, lens flare, bright Milky Way, moon, star trails, changed mountain shapes, moved or extra buildings, AI artefacts.
+```

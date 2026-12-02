@@ -33,6 +33,13 @@ export async function setupPhotos() {
     if (view && view.querySelectorAll('.sp img').length === view.querySelectorAll('.sp').length) view.classList.add('photos');
   });
 
+  // footer photo: a dedicated footer.jpg if there is one, otherwise the hero's night view
+  (async () => {
+    const bg = document.getElementById('footBg'); if (!bg) return;
+    const im = (await probe(BASE + 'footer.jpg')) || (await probe(BASE + 'hero/h4-night.jpg'));
+    if (im) { im.alt = ''; bg.appendChild(im); }
+  })();
+
   // try one slot first; if the folder is empty, skip the rest quietly
   const first = slots[0];
   if (!first || !(await probe(`${BASE}${first.dataset.img}.jpg`))) return;
