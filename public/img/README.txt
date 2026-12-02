@@ -40,7 +40,7 @@ hero/h2-dawn-mist.jpg
 hero/h3-golden-hour.jpg
 hero/h4-night.jpg
 hero/h5-balcony.png  (transparent PNG: balcony rail and flower boxes only)
-footer.jpg  (optional; the footer uses hero/h4-night.jpg until it exists)
+footer.jpg  footer background (F1 prompt); hero/h4-night.jpg is the fallback if it is missing
 seasons/s1-bloom.jpg
 seasons/s3-mist.jpg
 seasons/s4-snow.jpg

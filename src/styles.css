@@ -503,4 +503,4 @@ form.bk{background:var(--bg2);border-radius:8px;padding:clamp(22px,3vw,40px);dis
 .foot .foot-grid a:hover{color:var(--fi)}
 .foot .word{color:var(--fi)}
 .foot .foot-end{margin-top:clamp(120px,22vh,260px)}
-@media(max-width:700px){.foot{min-height:0}.foot-bg img{object-position:62% 60%}}
+@media(max-width:700px){.foot{min-height:0}.foot-bg img{object-position:62% 60%}.foot-bg::after{background:linear-gradient(180deg,rgba(8,15,11,.8) 0%,rgba(8,15,11,.62) 45%,rgba(8,15,11,.5) 62%,rgba(8,15,11,.72) 76%,rgba(8,15,11,.9) 100%)}}
