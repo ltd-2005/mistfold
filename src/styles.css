@@ -456,8 +456,12 @@ form.bk{background:var(--bg2);border-radius:8px;padding:clamp(22px,3vw,40px);dis
 .foot-grid h4{margin:0 0 10px;font-size:14px}
 .foot-grid p,.foot-grid a{color:var(--ink2);text-decoration:none;display:block;line-height:1.8}
 .foot-grid a:hover{color:var(--ink)}
-.word-wrap{overflow:hidden;margin-top:clamp(56px,7vw,100px)}
-.word{display:inline-block;font:500 100px/.8 "Anybody",sans-serif;font-variation-settings:"wdth" 130;letter-spacing:-.05em;white-space:nowrap;padding-bottom:.08em}
+/* wordmark sits in the bottom-left corner at half the column; the mask has room above and below so no letter is ever cut */
+.foot-end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:24px;margin-top:clamp(56px,7vw,100px)}
+.word-wrap{overflow:hidden;padding-top:.04em;width:100%}
+.foot-end .fine{margin-top:0;flex-direction:column;align-items:flex-end;text-align:right;gap:6px;padding-bottom:.6em}
+@media(max-width:700px){.foot-end{grid-template-columns:1fr}.foot-end .fine{order:-1;align-items:flex-start;text-align:left;padding-bottom:0}}
+.word{display:inline-block;font:500 100px/1.12 "Anybody",sans-serif;font-variation-settings:"wdth" 130;letter-spacing:-.05em;white-space:nowrap;padding-bottom:.08em}
 .word span{display:inline-block;transition:color .4s,transform .6s var(--settle)}
 .word span:hover{color:var(--accent);transform:translateY(-4%)}
 .fine{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px;color:var(--ink2);font-size:13px}
