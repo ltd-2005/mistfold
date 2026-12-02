@@ -92,23 +92,53 @@ function cabins() {
   $('#prev').onclick = () => go(-1); $('#next').onclick = () => go(1);
   track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
   track.addEventListener('scroll', () => { const m = track.scrollWidth - track.clientWidth; $('#tbar').style.setProperty('--p', m > 0 ? (.2 + .8 * track.scrollLeft / m).toFixed(3) : '1'); }, { passive: true });
-  if (!motion) return;
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 900px)', () => {
-    const sec = $('#cottages'); sec.classList.add('pinned');
-    let centres: number[] = [];
-    const measure = () => { centres = cards.map(c => c.offsetLeft + c.offsetWidth / 2); };
-    measure();
-    const dist = () => track.scrollWidth - innerWidth;
-    const depth = () => {
-      const x = -(gsap.getProperty(track, 'x') as number), mid = x + innerWidth / 2;
-      cards.forEach((c, i) => { const d = Math.min(1, Math.abs(centres[i] - mid) / innerWidth); gsap.set(c, { scale: 1 - d * .1, opacity: 1 - d * .45 }); });
-    };
-    const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, onRefresh: measure, onUpdate: s => { $('#tbar').style.setProperty('--p', (.2 + .8 * s.progress).toFixed(3)); depth(); } } });
-    depth();
-    cards.forEach(c => { const i = c.querySelector('.ph>i'); if (i) gsap.fromTo(i, { xPercent: -7 }, { xPercent: 7, ease: 'none', scrollTrigger: { trigger: c, containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } }); });
-    return () => { sec.classList.remove('pinned'); gsap.set(track, { x: 0 }); gsap.set(cards, { clearProps: 'scale,opacity' }); };
+  // drag with a mouse: the row follows the hand, then glides to the nearest cabin. Touch and trackpads scroll it natively.
+  const snapTo = (x: number) => {
+    const base = cards[0].offsetLeft, pts = cards.map(c => c.offsetLeft - base), max = track.scrollWidth - track.clientWidth;
+    const best = pts.reduce((a, b) => Math.abs(b - x) < Math.abs(a - x) ? b : a, pts[0]);
+    return Math.max(0, Math.min(max, best));
+  };
+  let down = false, moved = false, sx = 0, sl = 0, vx = 0, lx = 0, lt = 0, release = 0;
+  track.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return;
+    down = true; moved = false; sx = lx = e.clientX; sl = track.scrollLeft; lt = performance.now(); vx = 0;
+    clearTimeout(release); track.classList.add('dragging');
   });
+  addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - sx; if (!moved && Math.abs(dx) > 5) { moved = true; track.setPointerCapture?.(e.pointerId); }
+    if (!moved) return;
+    track.scrollLeft = sl - dx;
+    const now = performance.now(); vx = vx * .6 + .4 * (e.clientX - lx) / Math.max(1, now - lt); lx = e.clientX; lt = now;
+  }, { passive: true });
+  const up = () => {
+    if (!down) return; down = false;
+    const step = cards[0].offsetWidth, fling = Math.max(-step, Math.min(step, -vx * 220));
+    const to = snapTo(track.scrollLeft + fling);
+    track.scrollTo({ left: to, behavior: reduced ? 'auto' : 'smooth' });
+    release = window.setTimeout(() => track.classList.remove('dragging'), 650);
+  };
+  addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  track.addEventListener('dragstart', e => e.preventDefault());
+
+  if (!motion) return;
+  // cabins further from the middle sit back a little; photos drift inside their frames
+  let raf = 0;
+  const depth = () => {
+    raf = 0;
+    if (innerWidth < 900) return;
+    const mid = track.scrollLeft + track.clientWidth / 2, base = cards[0].offsetLeft;
+    cards.forEach(c => {
+      const ctr = c.offsetLeft - base + c.offsetWidth / 2 + parseFloat(getComputedStyle(track).paddingLeft || '0');
+      const d = Math.max(-1, Math.min(1, (ctr - mid) / track.clientWidth));
+      c.style.setProperty('--d', Math.abs(d).toFixed(3));
+      const i = c.querySelector<HTMLElement>('.ph>img, .ph>i'); if (i) i.style.setProperty('--dx', (d * 6).toFixed(2) + '%');
+    });
+  };
+  track.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(depth); }, { passive: true });
+  addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(depth); });
+  depth();
   void wrap;
 }
 
@@ -150,12 +180,15 @@ function day() {
     '08:00': 'Bread from the village, butter from Tuesday.', '10:00': 'The mist has burnt off the meadow.', '13:00': 'Lunch on the long table, then nothing in particular.',
     '17:00': 'Second feed. The light goes gold.', '19:00': 'Fire lit. Stars after eight.', '22:00': 'Quiet hours. Stove on, lamps low.'
   };
-  let cur = '06:30';
-  const swap = (t: string, dir: number) => {
+  // every time sits in one column that slides; a new step just retargets the slide, so fast scrolling can't stack swaps
+  const times = $$('#steps .step').map(s => s.dataset.t!);
+  tEl.classList.add('reel');
+  tEl.innerHTML = times.map(t => `<span>${t}</span>`).join('');
+  let cur = times[0];
+  const swap = (t: string, _dir: number) => {
     if (t === cur) return; cur = t;
-    gsap.timeline().to(tEl, { yPercent: -100 * dir, opacity: 0, duration: .3, ease: 'power2.in' })
-      .add(() => { tEl.textContent = t; lEl.textContent = labels[t] || ''; })
-      .fromTo(tEl, { yPercent: 100 * dir, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .6, ease: 'expo.out' });
+    gsap.to(tEl, { yPercent: -100 * times.indexOf(t) / times.length, duration: .7, ease: 'expo.out', overwrite: true });
+    gsap.to(lEl, { opacity: 0, duration: .14, ease: 'power1.in', overwrite: true, onComplete: () => { lEl.textContent = labels[cur] || ''; gsap.to(lEl, { opacity: 1, duration: .35, ease: 'power2.out' }); } });
   };
   $$('#steps .step').forEach(s => {
     const night = s.hasAttribute('data-night');

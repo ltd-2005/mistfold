@@ -1,4 +1,4 @@
-// Pointer-reactive layer: cursor, magnetic buttons, light patches, tilt, grain.
+// Pointer-reactive layer: cursor, magnetic buttons, light patches, tilt.
 import gsap from 'gsap';
 import { $, $$, fine, reduced, rnd } from './env';
 
@@ -43,8 +43,9 @@ export function setupMagnetic() {
 export function setupLight() {
   if (!fine) return;
   $$('[data-light], .act-open, .pick li').forEach(el => {
+    let r = el.getBoundingClientRect();
+    el.addEventListener('pointerenter', () => { r = el.getBoundingClientRect(); });
     el.addEventListener('pointermove', e => {
-      const r = el.getBoundingClientRect();
       el.style.setProperty('--lx', e.clientX - r.left + 'px');
       el.style.setProperty('--ly', e.clientY - r.top + 'px');
     });
@@ -61,20 +62,14 @@ export function setupTilt() {
     const ix = inner ? gsap.quickTo(inner, 'xPercent', { duration: 1, ease: 'power3' }) : null;
     const iy = inner ? gsap.quickTo(inner, 'yPercent', { duration: 1, ease: 'power3' }) : null;
     gsap.set(el, { transformPerspective: 900 });
+    let r = el.getBoundingClientRect();
+    el.addEventListener('pointerenter', () => { r = el.getBoundingClientRect(); });
     el.addEventListener('pointermove', e => {
-      const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
       rx(-y * 6); ry(x * 8); ix?.(-x * 3); iy?.(-y * 3);
     });
     el.addEventListener('pointerleave', () => { rx(0); ry(0); ix?.(0); iy?.(0); });
   });
-}
-
-export function setupGrain() {
-  const c = document.createElement('canvas'); c.width = c.height = 160;
-  const t = c.getContext('2d')!, im = t.createImageData(160, 160);
-  for (let i = 0; i < im.data.length; i += 4) { const v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
-  t.putImageData(im, 0, 0);
-  $('.grain').style.backgroundImage = `url(${c.toDataURL()})`;
 }
 
 // small burst of alpenrose petals when a booking button is pressed

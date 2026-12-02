@@ -29,6 +29,8 @@ export async function setupPhotos() {
     if (!im && el.dataset.fallback) im = await probe(`${BASE}${el.dataset.fallback}.jpg`);
     if (!im) return;
     im.alt = el.dataset.alt || ''; el.appendChild(im);
+    const view = el.closest('.sea-view');
+    if (view && view.querySelectorAll('.sp img').length === view.querySelectorAll('.sp').length) view.classList.add('photos');
   });
 
   // try one slot first; if the folder is empty, skip the rest quietly

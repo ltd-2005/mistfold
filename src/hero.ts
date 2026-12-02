@@ -36,14 +36,15 @@ const label = (m: number) => (TIME_LABEL.find(([lim]) => m < lim) || TIME_LABEL[
 
 let fogDensity = 1, fogRGB = '244,246,241';
 const arcLen = arc.getTotalLength();
-let lastPainted = -1;
+let lastPainted = -1, photoMode = false, lastClock = '';
+const heroPhotos = $('.hero-photos');
 
 function paint() {
   if (Math.abs(t - lastPainted) < 0.0008) return;
   lastPainted = t;
   const [i, k] = segment(t);
   const A = TIME_PAL[i], B = TIME_PAL[i + 1];
-  for (const key in A) {
+  if (!photoMode) for (const key in A) {
     if (key === 'scrimA' || key === 'scrimC' || key === 'fog' || key === 'ink' || key === 'bg') continue;
     svg.style.setProperty('--' + key, mix(A[key] as any, B[key] as any, k));
   }
@@ -63,7 +64,7 @@ function paint() {
   const w = photos.map((_, n) => Math.max(0, 1 - Math.abs(t - TIME_KEYS[n]) / .33));
   photos.forEach((p, n) => { const under = w[n] > 0 && w.slice(n + 1).some(v => v > 0) && !!p.querySelector('img') && !!photos[n + 1]?.querySelector('img'); p.style.opacity = String(under ? 1 : w[n]); });
   // sun in the painted scene: rises left of centre, sets behind the peaks, the moon climbs at night
-  if (scene.sun) {
+  if (scene.sun && !photoMode) {
     const x = 640 + t * 820;
     const y = t < .74 ? 520 - Math.sin(Math.PI * Math.min(1, (t + .06) / .82)) * 380 : 560 - ((t - .74) / .26) * 420;
     scene.sun.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
@@ -71,11 +72,14 @@ function paint() {
   const pt = arc.getPointAtLength(t * arcLen);
   sunMark.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
   hero.style.setProperty('--moon', String(Math.max(0, (t - .76) / .2)));
-  const m = minutes(t);
-  dialT.textContent = hhmm(m);
-  dialL.textContent = label(m);
-  range.value = String(Math.round(t * 1000));
-  range.setAttribute('aria-valuetext', `${hhmm(m)}, ${label(m).toLowerCase()}`);
+  const m = minutes(t), clock = hhmm(m);
+  if (clock !== lastClock) {
+    lastClock = clock;
+    dialT.textContent = clock;
+    dialL.textContent = label(m);
+    range.value = String(Math.round(t * 1000));
+    range.setAttribute('aria-valuetext', `${clock}, ${label(m).toLowerCase()}`);
+  }
 }
 
 /* ---- mist: tileable noise drawn at quarter resolution, parted gently by the pointer ---- */
@@ -158,10 +162,13 @@ function frame(now: number) {
   // parallax: layers drift against the pointer at different depths
   px += (tx - px) * (1 - Math.exp(-dt * 4)); py += (ty - py) * (1 - Math.exp(-dt * 4));
   qFar.x = px; qFar.y = py;
-  scene.far.setAttribute('transform', `translate(${(-px * 10).toFixed(2)} ${(-py * 5).toFixed(2)})`);
-  scene.mid.setAttribute('transform', `translate(${(-px * 22).toFixed(2)} ${(-py * 9).toFixed(2)})`);
-  scene.near.setAttribute('transform', `translate(${(-px * 40).toFixed(2)} ${(-py * 14).toFixed(2)})`);
-  $('.hero-photos').style.transform = `translate3d(${(-px * 12).toFixed(2)}px,${(-py * 8).toFixed(2)}px,0) scale(1.04)`;
+  if (!photoMode && photos.every(p => p.querySelector('img'))) { photoMode = true; svg.style.display = 'none'; lastPainted = -1; }
+  if (!photoMode) {
+    scene.far.setAttribute('transform', `translate(${(-px * 10).toFixed(2)} ${(-py * 5).toFixed(2)})`);
+    scene.mid.setAttribute('transform', `translate(${(-px * 22).toFixed(2)} ${(-py * 9).toFixed(2)})`);
+    scene.near.setAttribute('transform', `translate(${(-px * 40).toFixed(2)} ${(-py * 14).toFixed(2)})`);
+  }
+  heroPhotos.style.transform = `translate3d(${(-px * 12).toFixed(2)}px,${(-py * 8).toFixed(2)}px,0) scale(1.04)`;
   fg.style.transform = `translate3d(${(-px * 34).toFixed(2)}px,${(-py * 16).toFixed(2)}px,0) scale(1.06)`;
   drawFog(now, dt);
   if (running) requestAnimationFrame(frame);

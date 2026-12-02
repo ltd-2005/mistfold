@@ -6,7 +6,7 @@ import { $, $$, reduced, lowPower, state, scrollToEl, fontsReady } from './env';
 import { setupHero, heroIn } from './hero';
 import { runIntro } from './intro';
 import { setupSections } from './sections';
-import { setupCursor, setupMagnetic, setupLight, setupTilt, setupGrain } from './fx';
+import { setupCursor, setupMagnetic, setupLight, setupTilt } from './fx';
 import { setupPhotos } from './photos';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -47,7 +47,6 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
 }), { rootMargin: '-45% 0px -50% 0px' });
 ['cottages', 'farm', 'do', 'visit', 'faq'].forEach(id => { const s = document.getElementById(id); if (s) spy.observe(s); });
 
-setupGrain();
 setupHero();
 setupSections();
 setupCursor();
