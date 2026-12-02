@@ -5,6 +5,36 @@ import { SEASON_PAL, MAP_PINS, MIST, TRAVEL } from './data';
 import { buildScene, applyPal } from './scene';
 import { petals } from './fx';
 
+// Entrance reveals play once, when their trigger reaches `at` of the viewport height.
+// They are checked against the live layout on scroll rather than ScrollTrigger's cached positions, so a layout shift,
+// a refresh or a jump past them can't leave one frozen half way.
+const pending: { el: Element; at: number; fn: () => void }[] = [];
+let checkQueued = 0;
+function checkPending() {
+  checkQueued = 0;
+  const vh = innerHeight;
+  for (let i = pending.length - 1; i >= 0; i--) {
+    const q = pending[i], r = q.el.getBoundingClientRect();
+    // in view at the trigger line, or already scrolled past (a jump link or a fast fling)
+    if (r.top < vh * q.at && (r.bottom > 0 || r.top < 0)) { pending.splice(i, 1); q.fn(); }
+  }
+}
+const queueCheck = () => { if (!checkQueued) checkQueued = requestAnimationFrame(checkPending); };
+addEventListener('scroll', queueCheck, { passive: true });
+addEventListener('resize', queueCheck);
+addEventListener('load', queueCheck);
+function whenSeen(trigger: Element | string | null, at: number, fn: () => void) {
+  const el = typeof trigger === 'string' ? document.querySelector(trigger) : trigger;
+  if (!el) { fn(); return; }
+  pending.push({ el, at, fn }); queueCheck();
+}
+function enter(targets: gsap.TweenTarget, vars: gsap.TweenVars, trigger: Element | string | null, at = .88) {
+  const els = gsap.utils.toArray<Element>(targets); if (!els.length) return;
+  gsap.set(els, { transition: 'none' });
+  const tw = gsap.from(els, { ...vars, paused: true, immediateRender: true, onComplete: () => { gsap.set(els, { clearProps: 'transform,opacity,filter,transition' }); } });
+  whenSeen(trigger, at, () => tw.play());
+}
+
 const motion = !reduced;
 
 /* ---------- reveals ---------- */
@@ -22,7 +52,8 @@ function rectReveal(node: HTMLElement, start = 'top 85%') {
   const lines: string[][] = []; let top: number | null = null;
   $$('.wd', node).forEach(w => { const t = w.offsetTop; if (top === null || Math.abs(t - top) > 4) { lines.push([]); top = t; } lines[lines.length - 1].push(w.innerHTML); });
   node.innerHTML = lines.map(l => `<span class="rl"><span class="rt"><span class="tx">${l.join(' ')}</span><i class="rb"></i></span></span>`).join('');
-  const tl = gsap.timeline({ scrollTrigger: { trigger: node, start, once: true }, onComplete: () => { node.innerHTML = orig; } });
+  const tl = gsap.timeline({ paused: true, onComplete: () => { node.innerHTML = orig; } });
+  whenSeen(node, parseFloat(start.split(' ')[1]) / 100, () => tl.play());
   $$('.rt', node).forEach((r, i) => {
     const b = r.querySelector('.rb')!, tx = r.querySelector('.tx')!;
     gsap.set(tx, { opacity: 0 });
@@ -40,14 +71,14 @@ function pictureReveals() {
   $$('[data-r]').forEach(p => {
     const kind = p.dataset.r!;
     const inner = p.querySelector('i');
-    const st = { trigger: p, start: 'top 90%', once: true };
-    if (kind === 'up') { gsap.from(p, { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: st }); return; }
+    if (kind === 'up') { enter(p, { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out' }, p, .9); return; }
     if (kind === 'curtain') {
       const cur = document.createElement('b');
       cur.style.cssText = 'position:absolute;inset:0;background:var(--accent);z-index:4;transform:scaleY(0);transform-origin:bottom';
       p.appendChild(cur);
-      gsap.timeline({ scrollTrigger: st })
-        .set(p, { clipPath: 'inset(0 0 0 0)' })
+      const tc = gsap.timeline({ paused: true });
+      whenSeen(p, .9, () => tc.play());
+      tc.set(p, { clipPath: 'inset(0 0 0 0)' })
         .from(inner, { opacity: 0, duration: .01 })
         .to(cur, { scaleY: 1, duration: .6, ease: 'power4.inOut' }, 0)
         .set(cur, { transformOrigin: 'top' }).set(inner, { opacity: 1 })
@@ -57,16 +88,18 @@ function pictureReveals() {
     }
     const from = CLIPS[kind] || CLIPS.clipUp;
     const to = kind === 'circle' ? 'circle(75% at 50% 50%)' : 'inset(0% 0% 0% 0%)';
-    gsap.timeline({ scrollTrigger: st })
-      .fromTo(p, { clipPath: from }, { clipPath: to, duration: 1.3, ease: 'power4.inOut' })
-      .from(inner, { scale: 1.3, duration: 1.7, ease: 'expo.out' }, 0);
+    gsap.set(p, { clipPath: from });
+    const tp = gsap.timeline({ paused: true })
+      .fromTo(p, { clipPath: from }, { clipPath: to, duration: 1.3, ease: 'power4.inOut', immediateRender: true })
+      .from(inner, { scale: 1.3, duration: 1.7, ease: 'expo.out', immediateRender: true }, 0);
+    whenSeen(p, .9, () => tp.play());
   });
-  $$('[data-stagger]').forEach(g => gsap.from(g.children, { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: .09, scrollTrigger: { trigger: g, start: 'top 88%', once: true } }));
+  $$('[data-stagger]').forEach(g => enter(g.children, { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: .09 }, g, .88));
   // count-ups keep their final text in the HTML
   $$('[data-count]').forEach(b => {
     const end = +b.dataset.count!, txt = b.textContent!, suffix = txt.replace(/[\d,]+/, '');
     const o = { v: 0 };
-    gsap.to(o, { v: end, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 92%', once: true }, onUpdate: () => { b.textContent = Math.round(o.v).toLocaleString('en-US') + suffix; }, onComplete: () => { b.textContent = txt; } });
+    whenSeen(b, .92, () => gsap.to(o, { v: end, duration: 1.6, ease: 'power3.out', onUpdate: () => { b.textContent = Math.round(o.v).toLocaleString('en-US') + suffix; }, onComplete: () => { b.textContent = txt; } }));
   });
   // parallax on large pictures
   $$('.about-ph .ph>i, .trav-ph .ph>i, .book-side .ph>i, .faq-ph .ph>i').forEach(i => gsap.fromTo(i, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: i.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
@@ -153,7 +186,7 @@ function farm() {
   });
   if (!motion) return;
   gsap.fromTo('#farm', { clipPath: 'inset(0% 5% 0% 5% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '#farm', start: 'top 95%', end: 'top 10%', scrub: .6 } });
-  gsap.from('#acc .pan', { y: 120, opacity: 0, stagger: .08, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '#acc', start: 'top 85%', once: true } });
+  enter('#acc .pan', { y: 120, opacity: 0, stagger: .08, duration: 1.2, ease: 'expo.out' }, '#acc', .85);
 }
 
 /* ---------- kitchen menu card ---------- */
@@ -167,8 +200,8 @@ function kitchen() {
     front.setAttribute('aria-hidden', String(on)); back.setAttribute('aria-hidden', String(!on));
   });
   if (!motion) return;
-  gsap.from('#menuIn', { rotateY: -32, rotateX: 8, y: 60, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '#menu', start: 'top 85%', once: true } });
-  gsap.from('.kit-row .ph', { filter: 'blur(10px)', scale: 1.08, duration: 1.2, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '.kit-row', start: 'top 88%', once: true } });
+  enter('#menuIn', { rotateY: -32, rotateX: 8, y: 60, opacity: 0, duration: 1.4, ease: 'expo.out' }, '#menu', .85);
+  enter('.kit-row .ph', { filter: 'blur(10px)', scale: 1.08, duration: 1.2, ease: 'expo.out', stagger: .12 }, '.kit-row', .88);
 }
 
 /* ---------- day timeline ---------- */
@@ -193,7 +226,7 @@ function day() {
   $$('#steps .step').forEach(s => {
     const night = s.hasAttribute('data-night');
     ScrollTrigger.create({ trigger: s, start: 'top 55%', end: 'bottom 55%', onEnter: () => { swap(s.dataset.t!, 1); sec.classList.toggle('night', night); }, onEnterBack: () => { swap(s.dataset.t!, -1); sec.classList.toggle('night', night); } });
-    gsap.from(s, { y: 46, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 90%', once: true } });
+    enter(s, { y: 46, opacity: 0, duration: 1, ease: 'expo.out' }, s, .90);
   });
   ScrollTrigger.create({ trigger: sec, start: 'bottom 45%', onEnter: () => sec.classList.remove('night'), onLeaveBack: () => { const last = $$('#steps .step').pop(); if (last) sec.classList.add('night'); } });
 }
@@ -272,7 +305,7 @@ function activities() {
     shut(); setTimeout(() => scrollToEl($('#book')), 800);
   });
   if (!motion) return;
-  $$('.act').forEach((a, i) => gsap.from(a, { y: 90, opacity: 0, rotate: i % 2 ? 2 : -2, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: a, start: 'top 92%', once: true } }));
+  $$('.act').forEach((a, i) => enter(a, { y: 90, opacity: 0, rotate: i % 2 ? 2 : -2, duration: 1.2, ease: 'expo.out' }, a, .92));
 }
 
 /* ---------- guestbook: notes drop onto the board, drag to move ---------- */
@@ -287,7 +320,7 @@ function guestbook() {
     n.addEventListener('pointerup', up); n.addEventListener('pointercancel', up);
   });
   if (!motion) return;
-  gsap.from(items, { y: -80, rotate: (i: number) => (i % 2 ? 14 : -14), opacity: 0, duration: 1, ease: 'back.out(1.5)', stagger: { each: .07, from: 'random' }, scrollTrigger: { trigger: '#board', start: 'top 80%', once: true } });
+  enter(items, { y: -80, rotate: (i: number) => (i % 2 ? 14 : -14), opacity: 0, duration: 1, ease: 'back.out(1.5)', stagger: { each: .07, from: 'random' } }, '#board', .80);
 }
 
 /* ---------- getting here ---------- */
@@ -299,17 +332,17 @@ function visit() {
   $('#legend').innerHTML = MAP_PINS.map(([n, name, min]) => `<li><b>${n}</b>${name}${min ? `<em>${min}</em>` : ''}</li>`).join('');
   $('#cal').innerHTML = `<div class="cal-bars">${MIST.map(v => `<div class="${v >= 20 ? 'top' : ''}" style="--v:${(v / 22 * 84).toFixed(1)}"><b>${v}</b></div>`).join('')}</div><div class="cal-m" aria-hidden="true">${'JFMAMJJASOND'.split('').map(m => `<span>${m}</span>`).join('')}</div>`;
   if (!motion) return;
-  gsap.from('#bars .fill', { scaleX: 0, duration: 1.2, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '#bars', start: 'top 85%', once: true } });
+  enter('#bars .fill', { scaleX: 0, duration: 1.2, ease: 'expo.out', stagger: .08 }, '#bars', .85);
   const route = $('#route'); const rp = { p: 0 };
   gsap.to(rp, { p: 1, ease: 'none', scrollTrigger: { trigger: route, start: 'top 85%', end: 'top 45%', scrub: .6 }, onUpdate: () => route.style.setProperty('--rp', rp.p.toFixed(3)) });
-  gsap.from('#route li', { y: 20, opacity: 0, stagger: .12, duration: .8, ease: 'expo.out', scrollTrigger: { trigger: route, start: 'top 85%', once: true } });
+  enter('#route li', { y: 20, opacity: 0, stagger: .12, duration: .8, ease: 'expo.out' }, route, .85);
   const trail = $<SVGPathElement>('#trail'), L = trail.getTotalLength(), walker = $<SVGCircleElement>('#walker');
   gsap.set(trail, { strokeDasharray: L, strokeDashoffset: L });
   const tp = { p: 0 };
   gsap.to(tp, { p: 1, ease: 'none', scrollTrigger: { trigger: '.map', start: 'top 80%', end: 'bottom 35%', scrub: .8 }, onUpdate: () => { trail.style.strokeDashoffset = String(L * (1 - tp.p)); const pt = trail.getPointAtLength(tp.p * L); walker.setAttribute('cx', String(pt.x)); walker.setAttribute('cy', String(pt.y)); } });
-  gsap.from('#pins circle, #pins text', { scale: 0, transformOrigin: 'center', transformBox: 'fill-box', stagger: .05, duration: .6, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.map', start: 'top 70%', once: true } } as any);
-  gsap.from('.cal-bars div', { scaleY: 0, stagger: .04, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: '#cal', start: 'top 92%', once: true } });
-  gsap.from('.pick li', { x: 40, opacity: 0, stagger: .1, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.pick', start: 'top 88%', once: true } });
+  enter('#pins circle, #pins text', { scale: 0, transformOrigin: 'center', transformBox: 'fill-box', stagger: .05, duration: .6, ease: 'back.out(1.6)' }, '.map', .70);
+  enter('.cal-bars div', { scaleY: 0, stagger: .04, duration: .9, ease: 'expo.out' }, '#cal', .92);
+  enter('.pick li', { x: 40, opacity: 0, stagger: .1, duration: 1, ease: 'expo.out' }, '.pick', .88);
 }
 
 /* ---------- FAQ: answers slide open, packing list remembered on this device ---------- */
@@ -334,8 +367,8 @@ function faq() {
     });
   });
   if (!motion) return;
-  gsap.from('#qa details', { y: 30, opacity: 0, stagger: .06, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: '#qa', start: 'top 85%', once: true } });
-  gsap.from('.rules li', { scale: .6, opacity: 0, stagger: .06, duration: .7, ease: 'back.out(1.8)', scrollTrigger: { trigger: '.rules', start: 'top 90%', once: true } });
+  enter('#qa details', { y: 30, opacity: 0, stagger: .06, duration: .9, ease: 'expo.out' }, '#qa', .85);
+  enter('.rules li', { scale: .6, opacity: 0, stagger: .06, duration: .7, ease: 'back.out(1.8)' }, '.rules', .90);
 }
 
 /* ---------- booking ---------- */
@@ -382,7 +415,7 @@ function footer() {
   const fit = () => { word.style.fontSize = '100px'; const w = word.getBoundingClientRect().width, t = word.parentElement!.clientWidth; word.style.fontSize = (100 * t * .995 / w) + 'px'; };
   fit(); fontsReady().then(() => { fit(); ScrollTrigger.refresh(); }); new ResizeObserver(fit).observe($('#foot'));
   if (!motion) return;
-  gsap.from('#word span', { yPercent: 110, rotate: 8, duration: 1.2, ease: 'expo.out', stagger: .04, scrollTrigger: { trigger: '#word', start: 'top 98%', once: true } });
+  enter('#word span', { yPercent: 110, rotate: 8, duration: 1.2, ease: 'expo.out', stagger: .04 }, '#word', .98);
 }
 
 export function setupSections() {
