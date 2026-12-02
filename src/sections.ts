@@ -269,33 +269,66 @@ function seasons() {
 /* ---------- activities: cards open into a full panel ---------- */
 function activities() {
   const panel = $('#actPanel'), media = $('#apMedia'), title = $('#apTitle'), more = $('#apMore'), close = $('#apClose'), add = $('#apAdd');
-  let opener: HTMLElement | null = null, from = '', current = '';
+  let opener: HTMLElement | null = null, current = '';
   const focusables = () => $$<HTMLElement>('button, a, input, [tabindex]:not([tabindex="-1"])', panel).filter(e => !e.hasAttribute('disabled'));
+  // the card's photo lifts out and travels to the panel's photo slot (a shared-element move), while the panel fades in behind it
+  let cardPh: HTMLElement | null = null, busy = false, closing = false, tlOpen: gsap.core.Timeline | null = null;
+  const box = (r: DOMRect, radius: number) => ({ left: r.left, top: r.top, width: r.width, height: r.height, borderRadius: radius });
+  const flyer = (src: HTMLElement, r: DOMRect) => {
+    const f = document.createElement('div');
+    f.className = 'ap-fly'; f.setAttribute('aria-hidden', 'true');
+    const c = src.cloneNode(true) as HTMLElement; c.removeAttribute('data-r'); c.style.clipPath = '';
+    f.appendChild(c); document.body.appendChild(f);
+    gsap.set(f, box(r, 8));
+    return f;
+  };
   const open = (card: HTMLElement) => {
+    if (busy) return;
     opener = card.querySelector('.act-open');
-    const ph = card.querySelector('.ph') as HTMLElement;
-    media.innerHTML = ''; media.appendChild(ph.cloneNode(true));
+    cardPh = card.querySelector('.ph') as HTMLElement;
+    media.innerHTML = ''; media.appendChild(cardPh.cloneNode(true));
     current = card.querySelector('h3')!.textContent || '';
     title.textContent = current;
     more.innerHTML = card.querySelector('.act-more')!.innerHTML;
-    const r = ph.getBoundingClientRect();
-    from = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 8px)`;
     panel.hidden = false; state.lenis?.stop(); document.documentElement.style.overflow = 'hidden';
-    if (motion) {
-      gsap.fromTo(panel, { clipPath: from }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: .95, ease: 'expo.inOut' });
-      gsap.fromTo(media.querySelector('.ph>i'), { scale: 1.25 }, { scale: 1, duration: 1.4, ease: 'expo.out' });
-      gsap.from(panel.querySelectorAll('.ap-body > *'), { y: 36, opacity: 0, duration: .8, ease: 'expo.out', stagger: .06, delay: .45 });
-    }
-    close.focus();
+    close.focus({ preventScroll: true });
+    if (!motion) return;
+    busy = true;
+    const from = cardPh.getBoundingClientRect(), to = media.getBoundingClientRect();
+    const f = flyer(cardPh, from);
+    gsap.set(media, { visibility: 'hidden' });
+    gsap.set(cardPh, { visibility: 'hidden' });
+    tlOpen = gsap.timeline({ onComplete: () => { gsap.set(media, { visibility: 'visible' }); f.remove(); busy = false; } });
+    tlOpen.fromTo(panel, { backgroundColor: 'rgba(0,0,0,0)' }, { backgroundColor: getComputedStyle(document.body).backgroundColor, duration: .5, ease: 'power2.out' }, 0)
+      .to(f, { ...box(to, 0), duration: .9, ease: 'expo.inOut' }, 0)
+      .fromTo(f.querySelector('.ph>img, .ph>i'), { scale: 1 }, { scale: 1.06, duration: .9, ease: 'expo.inOut' }, 0)
+      .fromTo(panel.querySelectorAll('.ap-body > *'), { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: .8, ease: 'expo.out', stagger: .06, clearProps: 'transform,opacity' }, .4)
+      .set(f.querySelector('.ph>img, .ph>i'), { scale: 1 });
   };
   const shut = () => {
-    const done = () => { panel.hidden = true; state.lenis?.start(); document.documentElement.style.overflow = ''; opener?.focus(); };
-    if (motion) gsap.to(panel, { clipPath: from, duration: .75, ease: 'expo.inOut', onComplete: done }); else done();
+    if (closing || panel.hidden) return;
+    if (tlOpen?.isActive()) tlOpen.progress(1); // closing mid-open: land the photo first, then fly it back
+    const done = () => {
+      panel.hidden = true; gsap.set(panel, { clearProps: 'backgroundColor' });
+      if (cardPh) gsap.set(cardPh, { clearProps: 'visibility' });
+      state.lenis?.start(); document.documentElement.style.overflow = ''; opener?.focus({ preventScroll: true }); busy = false; closing = false;
+    };
+    if (!motion || !cardPh) { done(); return; }
+    busy = true; closing = true;
+    const from = media.getBoundingClientRect(), to = cardPh.getBoundingClientRect();
+    const f = flyer(media.querySelector('.ph') as HTMLElement, from);
+    gsap.set(f, { borderRadius: 0 });
+    gsap.set(media, { visibility: 'hidden' });
+    gsap.timeline({ onComplete: () => { f.remove(); gsap.set(media, { visibility: 'visible' }); done(); } })
+      .to(panel.querySelectorAll('.ap-body > *'), { y: 24, opacity: 0, duration: .3, ease: 'power2.in', stagger: .03 }, 0)
+      .to(f, { ...box(to, 8), duration: .8, ease: 'expo.inOut' }, .1)
+      .to(panel, { backgroundColor: 'rgba(0,0,0,0)', duration: .45, ease: 'power2.inOut' }, .3)
+      .set(panel.querySelectorAll('.ap-body > *'), { clearProps: 'transform,opacity' });
   };
   $$('.act').forEach(card => card.querySelector('.act-open')!.addEventListener('click', () => open(card)));
   close.addEventListener('click', shut);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !panel.hidden) shut(); });
   panel.addEventListener('keydown', e => {
-    if (e.key === 'Escape') shut();
     if (e.key === 'Tab') { const f = focusables(); const first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
   });
   add.addEventListener('click', e => {

@@ -325,6 +325,10 @@ html:not(.js) .intro{display:none}
 .act-panel{position:fixed;inset:0;z-index:90;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);background:var(--bg)}
 .act-panel[hidden]{display:none}
 .ap-media{position:relative;overflow:hidden}
+/* the photo in flight between a card and the open panel */
+.ap-fly{position:fixed;z-index:95;overflow:hidden;pointer-events:none;will-change:left,top,width,height;box-shadow:0 30px 80px -30px rgba(10,20,14,.45)}
+.ap-fly .ph{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+.ap-fly .ph>span{display:none}
 .ap-media .ph{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
 .ap-body{position:relative;overflow:auto;padding:clamp(80px,9vh,120px) clamp(24px,5vw,80px) 48px}
 .ap-body h3{font-size:clamp(40px,5vw,76px);font-variation-settings:"wdth" 112;margin-bottom:28px}
