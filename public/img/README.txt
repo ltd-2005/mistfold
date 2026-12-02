@@ -33,10 +33,14 @@ Drop the photos here, named exactly like this (JPG, see photo-prompts.md for siz
 31-polaroid-dog-jetty.jpg
 32-og-share.jpg
 
-Hero photos go in img/hero/ (see hero-photo-prompts.md):
+Hero and season photos of the balcony view (see hero-photo-prompts.md):
 
 hero/h1-midday.jpg
 hero/h2-dawn-mist.jpg
 hero/h3-golden-hour.jpg
 hero/h4-night.jpg
 hero/h5-balcony.png  (transparent PNG: balcony rail and flower boxes only)
+seasons/s1-bloom.jpg
+seasons/s3-mist.jpg
+seasons/s4-snow.jpg
+(summer in the seasons section reuses hero/h1-midday.jpg; seasons/s2-hay.jpg overrides it if present)

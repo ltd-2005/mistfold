@@ -1,58 +1,116 @@
-# Mistfold hero photos: 4 times of day plus 1 foreground layer
+# Mistfold: one view, through the day and the year
 
-The hero is one view from a chalet balcony that moves through the day as you move the pointer across it. All four photos must show **the same view from the same tripod spot**. Only the light, the weather and the time of day change.
+Eight photos of **the same view from the same balcony**. Five play in the hero, where moving the pointer moves the sun through the day. Four play in the seasons section, where the picture changes as you scroll from spring to winter. The summer picture is shared, so it is 7 new photos plus 1 optional foreground layer.
 
-**How to get a consistent set**
-1. Generate H1 (midday) first, then pick the best result.
-2. Use H1 as the image or style reference for H2, H3 and H4 (Midjourney `--cref`/`--sref`, or image-to-image at about 35-45% strength in other tools). A text prompt alone will not keep the mountains in the same place.
-3. Generate at 2x if your tool allows it, then downscale. Crop off any watermark.
-4. Name the files exactly as in the headings: `h1-midday.jpg`, `h2-dawn-mist.jpg`, `h3-golden-hour.jpg`, `h4-night.jpg`, `h5-balcony.png`.
-5. Midjourney settings: `--ar 16:9 --style raw --q 2 --no text, logo, watermark, people`.
+| # | File | Where it shows |
+|---|---|---|
+| H1 | `public/img/hero/h1-midday.jpg` | Hero, the 12:00 position. Also the Summer (Hay) picture in the seasons section, so it does two jobs. |
+| H2 | `public/img/hero/h2-dawn-mist.jpg` | Hero, the 06:30 position, and the first frame after the opening animation. |
+| H3 | `public/img/hero/h3-golden-hour.jpg` | Hero, the 19:30 position. |
+| H4 | `public/img/hero/h4-night.jpg` | Hero, the 22:30 position. |
+| S1 | `public/img/seasons/s1-bloom.jpg` | Seasons section, Bloom (May-June). The big picture behind the season cards. |
+| S3 | `public/img/seasons/s3-mist.jpg` | Seasons section, Mist (September-November). |
+| S4 | `public/img/seasons/s4-snow.jpg` | Seasons section, Snow (December-March). |
+| H5 | `public/img/hero/h5-balcony.png` | Hero foreground layer (optional). |
 
-Final size for each: 3840 x 2160 (16:9). The headline sits over the **left 40%** of the frame, so keep that area calm: open sky or soft mountainside, with no bright details.
+The page has 32 other photos, so with these the site uses 40 in total.
+
+## How to get a set that matches
+
+A text prompt alone will not keep the mountains in the same place, so build the set from one picture:
+
+1. **Make H1 first.** To keep it in the same world as your other photos, give the generator `05-cabin-boathouse.jpg` or `31-polaroid-dog-jetty.jpg` as a style or image reference. Both show the flat-topped massif and the turquoise lake. Generate several, then pick the one where the layout matches the description best.
+2. **Make every other photo from H1.** Use H1 as the image reference: Midjourney `--cref`/`--sref` plus the H1 image as the first prompt image, Gemini or ChatGPT "edit this image", or image-to-image at about 35-45% strength. Only the light, weather and season should change. If a mountain or chalet moves, run it again.
+3. **Check by flicking between them.** Open H1 and the new image at the same size and switch between them. The skyline and the three chalets should not jump.
+4. **Look for corner marks.** Some tools add a small sparkle in the bottom-right corner. Crop it out or ask me to remove it, as I did for the last set.
+5. **Save as JPG** at quality about 80, named exactly as in the table. The site finds each file and fades it in. Until a file is there, the painted valley stays in its place.
+
+The headline sits over the left 40% of the hero, so keep that part calm in the hero photos: open sky or a soft forested slope, with no bright detail. In the seasons section, a card covers the bottom-right corner, so keep the main subject away from there.
 
 ---
 
 ### H1. h1-midday
-Used on: hero, the 12:00 position. Generate at 16:9. Make this one first.
+Save as: `public/img/hero/h1-midday.jpg`  
+Used on: Hero, the 12:00 position. Also the Summer (Hay) picture in the seasons section, so it does two jobs.  
+Generate at: 16:9.
 
 ```text
-Landscape photograph of a fictional alpine lake valley in the Massif des Bauges, Savoie, French Alps, seen from the wooden balcony of a mountain farmstay at about 1,180 metres. In the middle distance, a small turquoise lake, about 1 km long, lies in a green valley. Beyond it rise grey limestone peaks with patches of snow near their summits, the highest peak in the right half of the frame. The slopes are dark green spruce forest with lighter larch trees. In the lower third, an open alpine meadow runs down to the lake with five small traditional Savoyard wooden chalets (dark larch walls, wide low gable roofs, stone bases, small balconies), a wooden fence line, a few grazing Abondance cows (red-brown and white) and a small flock of white sheep. A gravel path curves from the bottom right toward the lake. Camera: eye level from a balcony about 6 metres above the meadow, 35 mm lens, horizon slightly above the middle of the frame, verticals straight. Light: clear midday sun, a few small white clouds, crisp air. Keep the left 40% of the frame calm (open sky and soft mountainside) for a headline. Colour: sky from about #CFE0EA at the top to #F2F2EA at the horizon, meadow greens around #7DAF4E, lake about #6FB0AE. Style: natural documentary landscape photography, true-to-life colour, moderate contrast, fine natural texture, believable as a real photograph, no AI teal-and-orange grading, no "8k" hyper-detail look. No people anywhere. Output: 16:9, 3840 x 2160 pixels or larger, highest quality.
-Avoid: text, letters, signage, logos, watermarks, borders, CGI look, oversaturation, HDR halos, vignetting, lens flare, tilted horizon, warped buildings, AI artefacts.
+Landscape photograph of the valley seen from the wooden balcony of a mountain farmstay at about 1,180 metres in the Massif des Bauges, Savoie, French Alps. Fixed layout of the view, left to right: on the left a slope of dark spruce forest running down to a small turquoise lake about 1 km long that fills the lower middle of the frame; behind the lake a long jagged grey limestone ridge with snow gullies; in the right half a broad, flat-topped limestone massif with sheer pale cliffs, the highest point of the view; on the green meadow in the lower right, three traditional Savoyard chalets in a row (dark weathered larch walls, low gable roofs with grey slate or shingle, stone bases, small balconies), a split-rail wooden fence, and a weathered larch jetty reaching into the lake from the near shore. A gravel path curves from the bottom right toward the chalets. Camera: eye level from a balcony about 6 metres above the meadow, 35 mm lens, horizon slightly above the middle, verticals straight, no balcony rail in the frame. Late July at midday. Clear sun, a few small white clouds, crisp air. The lake bright turquoise, the meadow deep green with freshly cut hay lying in long curved rows on the lower meadow near the lake, a few red-and-white Abondance cows grazing behind the fence, last snow patches high on the massif. Sky from about #CFE0EA at the top to #F2F2EA at the horizon. Keep the left 40% of the frame calm (open sky and soft forested slope) for a headline. Style: natural documentary landscape photography, true-to-life colour with a slightly cool misty palette, gentle contrast, fine film-like grain, believable as a real photograph, no AI teal-and-orange grading, no glossy hyper-detail. No people anywhere. Output: 16:9, 3840 x 2160 pixels or larger, highest quality.
+Avoid: text, letters, signage, logos, watermarks, sparkle or star marks in the corners, borders, split or stitched panels, CGI look, oversaturation, HDR halos, vignetting, lens flare, tilted horizon, changed mountain shapes, moved or extra buildings, AI artefacts.
 ```
 
 ### H2. h2-dawn-mist
-Used on: hero, the 06:30 position, and the first frame after the intro. Generate at 16:9.
-Same place as: H1. Same camera, same framing, same peaks, chalets, fence and path. Only the light and the weather change.
+Save as: `public/img/hero/h2-dawn-mist.jpg`  
+Used on: Hero, the 06:30 position, and the first frame after the opening animation.  
+Generate at: 16:9.  
+Same place as: H1. Give H1 as the image reference.
 
 ```text
-The exact same view as the reference image: the same alpine lake valley in the Massif des Bauges, Savoie, from the same balcony, with the same peaks, spruce slopes, five wooden chalets, fence and path, all in identical positions. Only the time and the weather change. It is 6:30 am at dawn: the lake and the lower valley are filled with a thick, soft layer of white mist that hides the water completely, with the chalet roofs and treetops just poking out of it. The limestone peaks catch the first pale pink and peach sunlight on their summits while the slopes below stay in cool blue shadow. The sky is pale, from about #E9DCD8 near the peaks to #DCE4E8 at the top. The meadow in the foreground is dewy and blue-green in shadow. No cows visible, two sheep standing near the fence. Camera: identical to the reference, 35 mm, eye level from the balcony, horizon in the same place. Keep the left 40% calm for a headline. Style: natural documentary landscape photography, true-to-life colour, soft low contrast, believable as a real photograph, no AI grading. No people anywhere. Output: 16:9, 3840 x 2160 pixels or larger, highest quality.
-Avoid: text, signage, logos, watermarks, borders, CGI look, oversaturation, HDR, vignetting, flare, changed mountain shapes, moved buildings, AI artefacts.
+The exact same view as the reference image, from the same tripod spot with the same framing: the same lake, the same jagged ridge and flat-topped massif, the same three chalets, fence, jetty and path, all in identical positions. Only the light and weather change. Landscape photograph of the valley seen from the wooden balcony of a mountain farmstay at about 1,180 metres in the Massif des Bauges, Savoie, French Alps. Fixed layout of the view, left to right: on the left a slope of dark spruce forest running down to a small turquoise lake about 1 km long that fills the lower middle of the frame; behind the lake a long jagged grey limestone ridge with snow gullies; in the right half a broad, flat-topped limestone massif with sheer pale cliffs, the highest point of the view; on the green meadow in the lower right, three traditional Savoyard chalets in a row (dark weathered larch walls, low gable roofs with grey slate or shingle, stone bases, small balconies), a split-rail wooden fence, and a weathered larch jetty reaching into the lake from the near shore. A gravel path curves from the bottom right toward the chalets. Camera: eye level from a balcony about 6 metres above the meadow, 35 mm lens, horizon slightly above the middle, verticals straight, no balcony rail in the frame. It is 6:30 am at dawn in summer: a thick soft layer of white mist fills the lake and the lower valley and hides the water, with the chalet roofs and treetops just showing above it. The first pale pink and peach light touches the top of the flat-topped massif while the slopes stay in cool blue shadow. Sky from about #E9DCD8 near the peaks to #DCE4E8 at the top. Dewy blue-green meadow, two sheep by the fence. Keep the left 40% calm for a headline. Style: natural documentary landscape photography, true-to-life colour with a slightly cool misty palette, gentle contrast, fine film-like grain, believable as a real photograph, no AI teal-and-orange grading, no glossy hyper-detail. No people anywhere. Output: 16:9, 3840 x 2160 pixels or larger, highest quality.
+Avoid: text, letters, signage, logos, watermarks, sparkle or star marks in the corners, borders, split or stitched panels, CGI look, oversaturation, HDR halos, vignetting, lens flare, tilted horizon, changed mountain shapes, moved or extra buildings, AI artefacts.
 ```
 
 ### H3. h3-golden-hour
-Used on: hero, the 19:30 position. Generate at 16:9.
-Same place as: H1.
+Save as: `public/img/hero/h3-golden-hour.jpg`  
+Used on: Hero, the 19:30 position.  
+Generate at: 16:9.  
+Same place as: H1. Give H1 as the image reference.
 
 ```text
-The exact same view as the reference image: the same alpine lake valley in the Massif des Bauges, Savoie, from the same balcony, with the same peaks, slopes, five wooden chalets, fence and path in identical positions. Only the light changes. It is 7:30 pm in late summer: a low warm sun from the right rakes across the valley, the larch trees and the meadow glow gold, the chalets cast long shadows to the left, the lake reflects a warm sky, and the peaks turn apricot with a faint haze in the air. A few cows walk along the fence toward the barn. Sky from about #F0C9A0 near the horizon to #B9CFE0 at the top. Camera: identical to the reference. Keep the left 40% calm for a headline. Style: natural documentary landscape photography, warm but true-to-life colour, gentle contrast, believable as a real photograph, no orange-and-teal AI grading. No people anywhere. Output: 16:9, 3840 x 2160 pixels or larger, highest quality.
-Avoid: text, signage, logos, watermarks, borders, CGI look, oversaturation, HDR, vignetting, sun flare, changed mountain shapes, moved buildings, AI artefacts.
+The exact same view as the reference image, from the same tripod spot with the same framing: the same lake, the same jagged ridge and flat-topped massif, the same three chalets, fence, jetty and path, all in identical positions. Only the light change. Landscape photograph of the valley seen from the wooden balcony of a mountain farmstay at about 1,180 metres in the Massif des Bauges, Savoie, French Alps. Fixed layout of the view, left to right: on the left a slope of dark spruce forest running down to a small turquoise lake about 1 km long that fills the lower middle of the frame; behind the lake a long jagged grey limestone ridge with snow gullies; in the right half a broad, flat-topped limestone massif with sheer pale cliffs, the highest point of the view; on the green meadow in the lower right, three traditional Savoyard chalets in a row (dark weathered larch walls, low gable roofs with grey slate or shingle, stone bases, small balconies), a split-rail wooden fence, and a weathered larch jetty reaching into the lake from the near shore. A gravel path curves from the bottom right toward the chalets. Camera: eye level from a balcony about 6 metres above the meadow, 35 mm lens, horizon slightly above the middle, verticals straight, no balcony rail in the frame. It is 7:30 pm in late summer: a low warm sun from the right rakes across the valley, the meadow and larches glow gold, the chalets cast long shadows to the left, the lake reflects a warm sky, the cliffs of the massif turn apricot, a faint haze in the air. A few cows walk along the fence. Sky from about #F0C9A0 near the horizon to #B9CFE0 at the top. Keep the left 40% calm for a headline. Style: natural documentary landscape photography, true-to-life colour with a slightly cool misty palette, gentle contrast, fine film-like grain, believable as a real photograph, no AI teal-and-orange grading, no glossy hyper-detail. No people anywhere. Output: 16:9, 3840 x 2160 pixels or larger, highest quality.
+Avoid: text, letters, signage, logos, watermarks, sparkle or star marks in the corners, borders, split or stitched panels, CGI look, oversaturation, HDR halos, vignetting, lens flare, tilted horizon, changed mountain shapes, moved or extra buildings, AI artefacts.
 ```
 
 ### H4. h4-night
-Used on: hero, the 22:30 position. Generate at 16:9.
-Same place as: H1.
+Save as: `public/img/hero/h4-night.jpg`  
+Used on: Hero, the 22:30 position.  
+Generate at: 16:9.  
+Same place as: H1. Give H1 as the image reference.
 
 ```text
-The exact same view as the reference image: the same alpine lake valley in the Massif des Bauges, Savoie, from the same balcony, with the same peaks, slopes, five wooden chalets, fence and path in identical positions. It is 10:30 pm on a clear moonless night: a deep blue-black sky full of stars with the Milky Way rising diagonally above the peaks, faint starlight on the snow patches, the lake dark and still with a soft reflection of the sky, and warm amber light glowing from the small windows of the five chalets and a small fire pit glowing near the lake shore. Sky from about #0B1626 at the top to #1E3040 at the horizon. Camera: identical to the reference, long exposure look, sharp stars. Keep the left 40% darker and calm for a headline. Style: natural astro-landscape photography, realistic noise-free night colour, believable as a real photograph, no purple AI glow. No people anywhere. Output: 16:9, 3840 x 2160 pixels or larger, highest quality.
-Avoid: text, signage, logos, watermarks, borders, CGI look, oversaturated purple or green sky, star trails, vignetting, flare, changed mountain shapes, moved buildings, AI artefacts.
+The exact same view as the reference image, from the same tripod spot with the same framing: the same lake, the same jagged ridge and flat-topped massif, the same three chalets, fence, jetty and path, all in identical positions. Only the time of day change. Landscape photograph of the valley seen from the wooden balcony of a mountain farmstay at about 1,180 metres in the Massif des Bauges, Savoie, French Alps. Fixed layout of the view, left to right: on the left a slope of dark spruce forest running down to a small turquoise lake about 1 km long that fills the lower middle of the frame; behind the lake a long jagged grey limestone ridge with snow gullies; in the right half a broad, flat-topped limestone massif with sheer pale cliffs, the highest point of the view; on the green meadow in the lower right, three traditional Savoyard chalets in a row (dark weathered larch walls, low gable roofs with grey slate or shingle, stone bases, small balconies), a split-rail wooden fence, and a weathered larch jetty reaching into the lake from the near shore. A gravel path curves from the bottom right toward the chalets. Camera: eye level from a balcony about 6 metres above the meadow, 35 mm lens, horizon slightly above the middle, verticals straight, no balcony rail in the frame. It is 10:30 pm on a clear moonless summer night: a deep blue-black sky full of stars with the Milky Way rising diagonally above the massif, faint starlight on the snow patches, the lake dark and still with a soft reflection of the sky, warm amber light in the small windows of the three chalets and a small fire pit glowing near the jetty. Sky from about #0B1626 at the top to #1E3040 at the horizon. Long exposure look with sharp stars and no star trails. Keep the left 40% darker and calm for a headline. Style: natural documentary landscape photography, true-to-life colour with a slightly cool misty palette, gentle contrast, fine film-like grain, believable as a real photograph, no AI teal-and-orange grading, no glossy hyper-detail. No people anywhere. Output: 16:9, 3840 x 2160 pixels or larger, highest quality.
+Avoid: text, letters, signage, logos, watermarks, sparkle or star marks in the corners, borders, split or stitched panels, CGI look, oversaturation, HDR halos, vignetting, lens flare, tilted horizon, changed mountain shapes, moved or extra buildings, AI artefacts.
 ```
 
-### H5. h5-balcony (optional, makes the depth effect much stronger)
-Used on: hero foreground layer, moves faster than the valley when the pointer moves. Generate at 16:9.
-Same place as: H1 (the balcony you are standing on).
+### S1. s1-bloom
+Save as: `public/img/seasons/s1-bloom.jpg`  
+Used on: Seasons section, Bloom (May-June). The big picture behind the season cards.  
+Generate at: 16:9.  
+Same place as: H1. Give H1 as the image reference.
 
 ```text
-Close foreground element only: the top rail and carved wooden balusters of a traditional Savoyard chalet balcony made of weathered larch, running across the full width of the bottom 22% of the frame, with a long wooden flower box of red geraniums and trailing ivy hanging on it. Seen from just behind the rail at standing eye height, 35 mm lens, rail perfectly horizontal, in soft even daylight. Everything above the rail is pure flat white (#FFFFFF) so it can be cut out cleanly; if your tool supports transparency, make it transparent instead. Style: natural product-style photograph, true colour, crisp edges, believable as a real photograph. No people. Output: 16:9, 3840 x 2160 pixels, highest quality, PNG.
-Avoid: text, logos, watermarks, shadows on the white area, background scenery, blur on the rail, AI artefacts.
+The exact same view as the reference image, from the same tripod spot with the same framing: the same lake, the same jagged ridge and flat-topped massif, the same three chalets, fence, jetty and path, all in identical positions. Only the season change. Landscape photograph of the valley seen from the wooden balcony of a mountain farmstay at about 1,180 metres in the Massif des Bauges, Savoie, French Alps. Fixed layout of the view, left to right: on the left a slope of dark spruce forest running down to a small turquoise lake about 1 km long that fills the lower middle of the frame; behind the lake a long jagged grey limestone ridge with snow gullies; in the right half a broad, flat-topped limestone massif with sheer pale cliffs, the highest point of the view; on the green meadow in the lower right, three traditional Savoyard chalets in a row (dark weathered larch walls, low gable roofs with grey slate or shingle, stone bases, small balconies), a split-rail wooden fence, and a weathered larch jetty reaching into the lake from the near shore. A gravel path curves from the bottom right toward the chalets. Camera: eye level from a balcony about 6 metres above the meadow, 35 mm lens, horizon slightly above the middle, verticals straight, no balcony rail in the frame. Early June. The meadow in the foreground and around the chalets is covered in white wild narcissus with patches of purple orchids, fresh bright spring green on the larches, the lake a clear pale turquoise with meltwater, much more snow than in summer on the ridge and the massif with long white gullies, a few white spring clouds. Soft clear morning light. Style: natural documentary landscape photography, true-to-life colour with a slightly cool misty palette, gentle contrast, fine film-like grain, believable as a real photograph, no AI teal-and-orange grading, no glossy hyper-detail. No people anywhere. Output: 16:9, 3840 x 2160 pixels or larger, highest quality.
+Avoid: text, letters, signage, logos, watermarks, sparkle or star marks in the corners, borders, split or stitched panels, CGI look, oversaturation, HDR halos, vignetting, lens flare, tilted horizon, changed mountain shapes, moved or extra buildings, AI artefacts.
+```
+
+### S3. s3-mist
+Save as: `public/img/seasons/s3-mist.jpg`  
+Used on: Seasons section, Mist (September-November).  
+Generate at: 16:9.  
+Same place as: H1. Give H1 as the image reference.
+
+```text
+The exact same view as the reference image, from the same tripod spot with the same framing: the same lake, the same jagged ridge and flat-topped massif, the same three chalets, fence, jetty and path, all in identical positions. Only the season and weather change. Landscape photograph of the valley seen from the wooden balcony of a mountain farmstay at about 1,180 metres in the Massif des Bauges, Savoie, French Alps. Fixed layout of the view, left to right: on the left a slope of dark spruce forest running down to a small turquoise lake about 1 km long that fills the lower middle of the frame; behind the lake a long jagged grey limestone ridge with snow gullies; in the right half a broad, flat-topped limestone massif with sheer pale cliffs, the highest point of the view; on the green meadow in the lower right, three traditional Savoyard chalets in a row (dark weathered larch walls, low gable roofs with grey slate or shingle, stone bases, small balconies), a split-rail wooden fence, and a weathered larch jetty reaching into the lake from the near shore. A gravel path curves from the bottom right toward the chalets. Camera: eye level from a balcony about 6 metres above the meadow, 35 mm lens, horizon slightly above the middle, verticals straight, no balcony rail in the frame. Late October. The larch trees scattered through the spruce forest have turned bright gold and orange, the meadow is faded olive and tawny, a layer of white morning cloud lies on the lake and hides most of the water, the first dusting of fresh snow on top of the ridge and the massif, the sky soft and pale. Low autumn sun breaking through the mist from the right, smoke rising straight up from one chalet chimney. Style: natural documentary landscape photography, true-to-life colour with a slightly cool misty palette, gentle contrast, fine film-like grain, believable as a real photograph, no AI teal-and-orange grading, no glossy hyper-detail. No people anywhere. Output: 16:9, 3840 x 2160 pixels or larger, highest quality.
+Avoid: text, letters, signage, logos, watermarks, sparkle or star marks in the corners, borders, split or stitched panels, CGI look, oversaturation, HDR halos, vignetting, lens flare, tilted horizon, changed mountain shapes, moved or extra buildings, AI artefacts.
+```
+
+### S4. s4-snow
+Save as: `public/img/seasons/s4-snow.jpg`  
+Used on: Seasons section, Snow (December-March).  
+Generate at: 16:9.  
+Same place as: H1. Give H1 as the image reference.
+
+```text
+The exact same view as the reference image, from the same tripod spot with the same framing: the same lake, the same jagged ridge and flat-topped massif, the same three chalets, fence, jetty and path, all in identical positions. Only the season change. Landscape photograph of the valley seen from the wooden balcony of a mountain farmstay at about 1,180 metres in the Massif des Bauges, Savoie, French Alps. Fixed layout of the view, left to right: on the left a slope of dark spruce forest running down to a small turquoise lake about 1 km long that fills the lower middle of the frame; behind the lake a long jagged grey limestone ridge with snow gullies; in the right half a broad, flat-topped limestone massif with sheer pale cliffs, the highest point of the view; on the green meadow in the lower right, three traditional Savoyard chalets in a row (dark weathered larch walls, low gable roofs with grey slate or shingle, stone bases, small balconies), a split-rail wooden fence, and a weathered larch jetty reaching into the lake from the near shore. A gravel path curves from the bottom right toward the chalets. Camera: eye level from a balcony about 6 metres above the meadow, 35 mm lens, horizon slightly above the middle, verticals straight, no balcony rail in the frame. Mid January after fresh snowfall. Deep smooth snow covers the meadow, the fence posts and the chalet roofs, thin smoke rises from the three chimneys, the spruce trees are heavy with snow, the lake is frozen and white except for a dark open patch near the jetty, the ridge and the massif are fully white. Still, bright winter morning under a pale blue-white sky, soft shadows. Style: natural documentary landscape photography, true-to-life colour with a slightly cool misty palette, gentle contrast, fine film-like grain, believable as a real photograph, no AI teal-and-orange grading, no glossy hyper-detail. No people anywhere. Output: 16:9, 3840 x 2160 pixels or larger, highest quality.
+Avoid: text, letters, signage, logos, watermarks, sparkle or star marks in the corners, borders, split or stitched panels, CGI look, oversaturation, HDR halos, vignetting, lens flare, tilted horizon, changed mountain shapes, moved or extra buildings, AI artefacts.
+```
+
+### H5. h5-balcony (optional, makes the depth effect stronger)
+Save as: `public/img/hero/h5-balcony.png`  
+Used on: hero foreground layer. It moves faster than the valley when the pointer moves.  
+Generate at: 16:9. The site needs this one as a **transparent PNG**: if your tool gives a white background, remove it with a background remover (or send it to me).
+
+```text
+Close foreground element only: the top rail and plain square balusters of a traditional Savoyard chalet balcony made of dark weathered larch, the same style as the balcony in 32-og-share.jpg, running straight across the full width of the bottom 22% of the frame, with a long wooden flower box of red geraniums and trailing ivy hanging on it. Seen from just behind the rail at standing eye height, 35 mm lens, rail perfectly horizontal, soft even daylight. Everything above the rail is pure flat white (#FFFFFF) so it can be cut out cleanly; if your tool supports transparency, make it transparent instead. Style: natural photograph, true colour, crisp edges. No people. Output: 16:9, 3840 x 2160 pixels, highest quality, PNG.
+Avoid: text, logos, watermarks, sparkle marks, shadows on the white area, background scenery, blur on the rail, AI artefacts.
 ```

@@ -177,6 +177,7 @@ function seasons() {
     applyPal(svg, SEASON_PAL[i]);
     tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
     cards.forEach((c, k) => c.classList.toggle('on', k === i));
+    $$('.sea-view .sp').forEach((p, k) => p.classList.toggle('on', k === i));
     const t = tabs[i]; pill.style.width = t.offsetWidth + 'px'; pill.style.transform = `translateX(${t.offsetLeft}px)`;
   };
   set(0);

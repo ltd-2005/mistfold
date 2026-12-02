@@ -23,6 +23,14 @@ export async function setupPhotos() {
     im.alt = el.dataset.alt || ''; el.appendChild(im); el.closest('.hero')?.classList.add('has-photos');
   });
 
+  // season photos: same view as the hero, one per season; summer falls back to the hero's midday photo
+  $$('[data-season]').forEach(async el => {
+    let im = await probe(`${BASE}seasons/${el.dataset.season}.jpg`);
+    if (!im && el.dataset.fallback) im = await probe(`${BASE}${el.dataset.fallback}.jpg`);
+    if (!im) return;
+    im.alt = el.dataset.alt || ''; el.appendChild(im);
+  });
+
   // try one slot first; if the folder is empty, skip the rest quietly
   const first = slots[0];
   if (!first || !(await probe(`${BASE}${first.dataset.img}.jpg`))) return;

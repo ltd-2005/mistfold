@@ -276,7 +276,12 @@ html:not(.js) .intro{display:none}
 .sea-tabs button[aria-selected="true"]{color:var(--bg)}
 .tab-pill{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:99px;background:var(--ink);transition:transform .7s var(--settle),width .7s var(--settle)}
 .sea-stage{position:relative;height:clamp(440px,64svh,680px);border-radius:8px;overflow:hidden;background:#CFDDE6}
+.sea-view{position:absolute;inset:0;overflow:hidden}
 .sea-scene{position:absolute;inset:0;width:100%;height:100%}
+/* season photos of the same view crossfade over the painted valley; a missing file leaves the painting showing */
+.sp{position:absolute;inset:0;opacity:0;transform:scale(1.06);transition:opacity 1.4s var(--quiet),transform 2.4s var(--settle)}
+.sp.on{opacity:1;transform:none}
+.sp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .sea-scene *{transition:fill 1.4s var(--quiet),opacity 1.4s var(--quiet),stop-color 1.4s var(--quiet)}
 .sea-cards{position:absolute;right:20px;bottom:20px;width:min(380px,calc(100% - 40px));display:grid}
 .sea-card{grid-area:1/1;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);border-radius:8px;padding:14px 14px 18px;opacity:0;transform:translateY(18px) scale(.98);transition:opacity .6s var(--quiet),transform .8s var(--settle);pointer-events:none;box-shadow:var(--shadow)}
@@ -285,7 +290,7 @@ html:not(.js) .intro{display:none}
 .sea-card .mono{color:var(--ink2)}
 .sea-card h3{margin:4px 0 8px}
 .sea-card p{font-size:15.5px;color:var(--ink2)}
-@media(max-width:760px){.sea-stage{height:auto;background:none;overflow:visible}.sea-scene{position:relative;height:300px;border-radius:8px}.sea-cards{position:relative;right:auto;bottom:auto;width:100%;margin-top:16px}.sea-card{backdrop-filter:none;background:var(--bg)}}
+@media(max-width:760px){.sea-stage{height:auto;background:none;overflow:visible}.sea-view{position:relative;height:300px;border-radius:8px}.sea-cards{position:relative;right:auto;bottom:auto;width:100%;margin-top:16px}.sea-card{backdrop-filter:none;background:var(--bg)}}
 
 /* activities */
 .do-head{max-width:1000px;margin-bottom:clamp(40px,5vw,72px)}

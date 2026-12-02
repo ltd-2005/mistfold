@@ -59,7 +59,9 @@ function paint() {
   hero.classList.toggle('is-night', t > .8);
   document.getElementById('top')?.classList.toggle('on-dark', t > .8);
   // photo weights
-  photos.forEach((p, n) => { p.style.opacity = String(Math.max(0, 1 - Math.abs(t - TIME_KEYS[n]) / .33)); });
+  // two neighbours crossfade: the lower layer stays opaque under the upper one, so the painting never ghosts through
+  const w = photos.map((_, n) => Math.max(0, 1 - Math.abs(t - TIME_KEYS[n]) / .33));
+  photos.forEach((p, n) => { const under = w[n] > 0 && w.slice(n + 1).some(v => v > 0) && !!p.querySelector('img') && !!photos[n + 1]?.querySelector('img'); p.style.opacity = String(under ? 1 : w[n]); });
   // sun in the painted scene: rises left of centre, sets behind the peaks, the moon climbs at night
   if (scene.sun) {
     const x = 640 + t * 820;

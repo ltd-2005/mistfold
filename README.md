@@ -19,7 +19,9 @@ Needs Node 18 or newer.
 Every photo slot on the page is a tinted block with a caption until its file exists.
 
 - Page photos: `public/img/NN-name.jpg`. The full list is in `public/img/README.txt` and `photo-prompts.md`.
-- Hero photos: `public/img/hero/h1-midday.jpg`, `h2-dawn-mist.jpg`, `h3-golden-hour.jpg`, `h4-night.jpg` and `h5-balcony.png`. See `hero-photo-prompts.md`. Until they are there, the painted valley plays the hero on its own.
+- Hero photos: `public/img/hero/h1-midday.jpg`, `h2-dawn-mist.jpg`, `h3-golden-hour.jpg`, `h4-night.jpg` and `h5-balcony.png`.
+- Season photos of the same view: `public/img/seasons/s1-bloom.jpg`, `s3-mist.jpg`, `s4-snow.jpg`. Summer reuses the hero's `h1-midday.jpg`.
+- Prompts for all of these are in `hero-photo-prompts.md`. Until a file is there, the painted valley shows in its place.
 
 No code changes are needed: the site checks for each file and fades it in. The single-file preview does not include photos.
 
