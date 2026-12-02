@@ -1,0 +1,364 @@
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { $, $$, reduced, fine, state, euro, scrollToEl, fontsReady } from './env';
+import { SEASON_PAL, MAP_PINS, MIST, TRAVEL } from './data';
+import { buildScene, applyPal } from './scene';
+import { petals } from './fx';
+
+const motion = !reduced;
+
+/* ---------- reveals ---------- */
+// Rectangle text reveal: a block wipes across each line, the words appear under it, the block leaves to the right.
+function rectReveal(node: HTMLElement, start = 'top 85%') {
+  const orig = node.innerHTML;
+  const words: string[] = [];
+  const walk = (n: Node, bold: boolean) => n.childNodes.forEach(c => {
+    if (c.nodeType === 3) (c.textContent || '').split(/(\s+)/).forEach(w => { if (!w) return; words.push(/^\s+$/.test(w) ? ' ' : bold ? `<b>${w}</b>` : w); });
+    else if ((c as Element).tagName === 'B') walk(c, true);
+    else words.push((c as Element).outerHTML);
+  });
+  walk(node, false);
+  node.innerHTML = words.map(w => (w === ' ' ? ' ' : `<span class="wd">${w}</span>`)).join('');
+  const lines: string[][] = []; let top: number | null = null;
+  $$('.wd', node).forEach(w => { const t = w.offsetTop; if (top === null || Math.abs(t - top) > 4) { lines.push([]); top = t; } lines[lines.length - 1].push(w.innerHTML); });
+  node.innerHTML = lines.map(l => `<span class="rl"><span class="rt"><span class="tx">${l.join(' ')}</span><i class="rb"></i></span></span>`).join('');
+  const tl = gsap.timeline({ scrollTrigger: { trigger: node, start, once: true }, onComplete: () => { node.innerHTML = orig; } });
+  $$('.rt', node).forEach((r, i) => {
+    const b = r.querySelector('.rb')!, tx = r.querySelector('.tx')!;
+    gsap.set(tx, { opacity: 0 });
+    tl.to(b, { scaleX: 1, duration: .55, ease: 'power4.inOut' }, i * .1)
+      .set(tx, { opacity: 1 }, i * .1 + .55).set(b, { transformOrigin: 'right' }, i * .1 + .55)
+      .to(b, { scaleX: 0, duration: .55, ease: 'power4.inOut' }, i * .1 + .55);
+  });
+}
+
+// pictures: each kind opens differently so no two neighbours reveal the same way
+const CLIPS: Record<string, string> = {
+  clipUp: 'inset(100% 0% 0% 0%)', clipL: 'inset(0% 100% 0% 0%)', clipR: 'inset(0% 0% 0% 100%)', circle: 'circle(0% at 50% 60%)'
+};
+function pictureReveals() {
+  $$('[data-r]').forEach(p => {
+    const kind = p.dataset.r!;
+    const inner = p.querySelector('i');
+    const st = { trigger: p, start: 'top 90%', once: true };
+    if (kind === 'up') { gsap.from(p, { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: st }); return; }
+    if (kind === 'curtain') {
+      const cur = document.createElement('b');
+      cur.style.cssText = 'position:absolute;inset:0;background:var(--accent);z-index:4;transform:scaleY(0);transform-origin:bottom';
+      p.appendChild(cur);
+      gsap.timeline({ scrollTrigger: st })
+        .set(p, { clipPath: 'inset(0 0 0 0)' })
+        .from(inner, { opacity: 0, duration: .01 })
+        .to(cur, { scaleY: 1, duration: .6, ease: 'power4.inOut' }, 0)
+        .set(cur, { transformOrigin: 'top' }).set(inner, { opacity: 1 })
+        .to(cur, { scaleY: 0, duration: .8, ease: 'power4.inOut' })
+        .from(inner, { scale: 1.3, duration: 1.6, ease: 'expo.out' }, '<');
+      return;
+    }
+    const from = CLIPS[kind] || CLIPS.clipUp;
+    const to = kind === 'circle' ? 'circle(75% at 50% 50%)' : 'inset(0% 0% 0% 0%)';
+    gsap.timeline({ scrollTrigger: st })
+      .fromTo(p, { clipPath: from }, { clipPath: to, duration: 1.3, ease: 'power4.inOut' })
+      .from(inner, { scale: 1.3, duration: 1.7, ease: 'expo.out' }, 0);
+  });
+  $$('[data-stagger]').forEach(g => gsap.from(g.children, { y: 40, opacity: 0, duration: 1, ease: 'expo.out', stagger: .09, scrollTrigger: { trigger: g, start: 'top 88%', once: true } }));
+  // count-ups keep their final text in the HTML
+  $$('[data-count]').forEach(b => {
+    const end = +b.dataset.count!, txt = b.textContent!, suffix = txt.replace(/[\d,]+/, '');
+    const o = { v: 0 };
+    gsap.to(o, { v: end, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 92%', once: true }, onUpdate: () => { b.textContent = Math.round(o.v).toLocaleString('en-US') + suffix; }, onComplete: () => { b.textContent = txt; } });
+  });
+  // parallax on large pictures
+  $$('.about-ph .ph>i, .trav-ph .ph>i, .book-side .ph>i, .faq-ph .ph>i').forEach(i => gsap.fromTo(i, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: i.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+}
+
+/* ---------- roller ---------- */
+function roller() {
+  const ul = $('#rollList'), items = $$('li', ul), N = items.length, rp = { i: 0 };
+  const paint = () => {
+    const lh = items[0].offsetHeight;
+    ul.style.transform = `translate3d(0,${-rp.i * lh}px,0)`;
+    items.forEach((li, k) => { const d = Math.abs(k - rp.i); li.style.opacity = Math.max(.06, 1 - d * .38).toFixed(3); li.classList.toggle('on', d < .5); });
+  };
+  paint(); addEventListener('resize', paint);
+  if (!motion) return;
+  gsap.to(rp, { i: N - 1, ease: 'none', onUpdate: paint, scrollTrigger: { trigger: '#roller', start: 'top top', end: '+=240%', pin: true, scrub: .6, snap: { snapTo: 1 / (N - 1), duration: { min: .15, max: .4 }, ease: 'power2.out' } } });
+}
+
+/* ---------- cabins: pinned horizontal gallery ---------- */
+function cabins() {
+  const track = $('#track'), cards = $$('.cot', track), wrap = $('#trackWrap');
+  const go = (dir: number) => { const w = cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || '24'); track.scrollBy({ left: dir * w, behavior: reduced ? 'auto' : 'smooth' }); };
+  $('#prev').onclick = () => go(-1); $('#next').onclick = () => go(1);
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+  track.addEventListener('scroll', () => { const m = track.scrollWidth - track.clientWidth; $('#tbar').style.setProperty('--p', m > 0 ? (.2 + .8 * track.scrollLeft / m).toFixed(3) : '1'); }, { passive: true });
+  if (!motion) return;
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 900px)', () => {
+    const sec = $('#cottages'); sec.classList.add('pinned');
+    let centres: number[] = [];
+    const measure = () => { centres = cards.map(c => c.offsetLeft + c.offsetWidth / 2); };
+    measure();
+    const dist = () => track.scrollWidth - innerWidth;
+    const depth = () => {
+      const x = -(gsap.getProperty(track, 'x') as number), mid = x + innerWidth / 2;
+      cards.forEach((c, i) => { const d = Math.min(1, Math.abs(centres[i] - mid) / innerWidth); gsap.set(c, { scale: 1 - d * .1, opacity: 1 - d * .45 }); });
+    };
+    const tw = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: sec, start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, onRefresh: measure, onUpdate: s => { $('#tbar').style.setProperty('--p', (.2 + .8 * s.progress).toFixed(3)); depth(); } } });
+    depth();
+    cards.forEach(c => { const i = c.querySelector('.ph>i'); if (i) gsap.fromTo(i, { xPercent: -7 }, { xPercent: 7, ease: 'none', scrollTrigger: { trigger: c, containerAnimation: tw, start: 'left right', end: 'right left', scrub: true } }); });
+    return () => { sec.classList.remove('pinned'); gsap.set(track, { x: 0 }); gsap.set(cards, { clearProps: 'scale,opacity' }); };
+  });
+  void wrap;
+}
+
+/* ---------- farm: the band opens like a card, panels widen ---------- */
+function farm() {
+  const pans = $$('#acc .pan');
+  const open = (p: HTMLElement) => pans.forEach(q => { const on = q === p; q.classList.toggle('on', on); q.setAttribute('aria-expanded', String(on)); });
+  pans.forEach(p => {
+    p.addEventListener('click', () => open(p));
+    if (fine) p.addEventListener('mouseenter', () => open(p));
+    p.addEventListener('focus', () => { if (!matchMedia('(max-width:900px)').matches) open(p); });
+  });
+  if (!motion) return;
+  gsap.fromTo('#farm', { clipPath: 'inset(0% 5% 0% 5% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '#farm', start: 'top 95%', end: 'top 10%', scrub: .6 } });
+  gsap.from('#acc .pan', { y: 120, opacity: 0, stagger: .08, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '#acc', start: 'top 85%', once: true } });
+}
+
+/* ---------- kitchen menu card ---------- */
+function kitchen() {
+  const menu = $('#menu'), btn = $<HTMLButtonElement>('#flip'), front = $('.menu-f'), back = $('.menu-b');
+  btn.addEventListener('click', () => {
+    const on = !menu.classList.contains('flipped');
+    menu.classList.toggle('flipped', on);
+    btn.setAttribute('aria-pressed', String(on));
+    btn.firstElementChild!.textContent = on ? "See this morning's menu" : 'See where it came from';
+    front.setAttribute('aria-hidden', String(on)); back.setAttribute('aria-hidden', String(!on));
+  });
+  if (!motion) return;
+  gsap.from('#menuIn', { rotateY: -32, rotateX: 8, y: 60, opacity: 0, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: '#menu', start: 'top 85%', once: true } });
+  gsap.from('.kit-row .ph', { filter: 'blur(10px)', scale: 1.08, duration: 1.2, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '.kit-row', start: 'top 88%', once: true } });
+}
+
+/* ---------- day timeline ---------- */
+function day() {
+  if (!motion) return;
+  const tEl = $('#clockT'), lEl = $('#clockL'), sec = $('#day');
+  const labels: Record<string, string> = {
+    '06:30': 'The lake is still under mist. Coffee on the balcony.', '06:45': 'Boots on, dogs at the gate.', '07:00': 'Cowbells, then the milk can.',
+    '08:00': 'Bread from the village, butter from Tuesday.', '10:00': 'The mist has burnt off the meadow.', '13:00': 'Lunch on the long table, then nothing in particular.',
+    '17:00': 'Second feed. The light goes gold.', '19:00': 'Fire lit. Stars after eight.', '22:00': 'Quiet hours. Stove on, lamps low.'
+  };
+  let cur = '06:30';
+  const swap = (t: string, dir: number) => {
+    if (t === cur) return; cur = t;
+    gsap.timeline().to(tEl, { yPercent: -100 * dir, opacity: 0, duration: .3, ease: 'power2.in' })
+      .add(() => { tEl.textContent = t; lEl.textContent = labels[t] || ''; })
+      .fromTo(tEl, { yPercent: 100 * dir, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .6, ease: 'expo.out' });
+  };
+  $$('#steps .step').forEach(s => {
+    const night = s.hasAttribute('data-night');
+    ScrollTrigger.create({ trigger: s, start: 'top 55%', end: 'bottom 55%', onEnter: () => { swap(s.dataset.t!, 1); sec.classList.toggle('night', night); }, onEnterBack: () => { swap(s.dataset.t!, -1); sec.classList.toggle('night', night); } });
+    gsap.from(s, { y: 46, opacity: 0, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: s, start: 'top 90%', once: true } });
+  });
+  ScrollTrigger.create({ trigger: sec, start: 'bottom 45%', onEnter: () => sec.classList.remove('night'), onLeaveBack: () => { const last = $$('#steps .step').pop(); if (last) sec.classList.add('night'); } });
+}
+
+/* ---------- seasons: the painted valley recolours ---------- */
+function seasons() {
+  const svg = $<SVGSVGElement>('#seaScene');
+  svg.setAttribute('viewBox', '0 0 1600 900');
+  buildScene(svg, { id: 's', larch: true });
+  const tabs = $$<HTMLButtonElement>('.sea-tabs [role=tab]'), cards = $$('.sea-card'), pill = $('.tab-pill');
+  let cur = -1, st: ScrollTrigger | null = null;
+  const set = (i: number) => {
+    if (i === cur) return; cur = i;
+    applyPal(svg, SEASON_PAL[i]);
+    tabs.forEach((t, k) => { t.setAttribute('aria-selected', String(k === i)); t.tabIndex = k === i ? 0 : -1; });
+    cards.forEach((c, k) => c.classList.toggle('on', k === i));
+    const t = tabs[i]; pill.style.width = t.offsetWidth + 'px'; pill.style.transform = `translateX(${t.offsetLeft}px)`;
+  };
+  set(0);
+  addEventListener('resize', () => { const c = cur; cur = -1; set(c); });
+  document.fonts?.ready.then(() => { const c = cur; cur = -1; set(c); });
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => {
+      if (st && st.isActive !== undefined && st.end > st.start) scrollToEl(st.start + (i + .5) / 4 * (st.end - st.start), 0);
+      else set(i);
+      set(i);
+    });
+    t.addEventListener('keydown', e => { const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { e.preventDefault(); const n = (i + d + 4) % 4; tabs[n].focus(); tabs[n].click(); } });
+  });
+  if (!motion) return;
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 761px)', () => {
+    st = ScrollTrigger.create({ trigger: '#seaPin', start: 'top top', end: '+=260%', pin: true, scrub: true, onUpdate: s => set(Math.min(3, Math.floor(s.progress * 4))) });
+    return () => { st?.kill(); st = null; };
+  });
+  gsap.fromTo('#seaStage', { clipPath: 'inset(8% 8% 8% 8% round 40px)' }, { clipPath: 'inset(0% 0% 0% 0% round 8px)', ease: 'none', scrollTrigger: { trigger: '#seasons', start: 'top 90%', end: 'top 10%', scrub: .6 } });
+}
+
+/* ---------- activities: cards open into a full panel ---------- */
+function activities() {
+  const panel = $('#actPanel'), media = $('#apMedia'), title = $('#apTitle'), more = $('#apMore'), close = $('#apClose'), add = $('#apAdd');
+  let opener: HTMLElement | null = null, from = '', current = '';
+  const focusables = () => $$<HTMLElement>('button, a, input, [tabindex]:not([tabindex="-1"])', panel).filter(e => !e.hasAttribute('disabled'));
+  const open = (card: HTMLElement) => {
+    opener = card.querySelector('.act-open');
+    const ph = card.querySelector('.ph') as HTMLElement;
+    media.innerHTML = ''; media.appendChild(ph.cloneNode(true));
+    current = card.querySelector('h3')!.textContent || '';
+    title.textContent = current;
+    more.innerHTML = card.querySelector('.act-more')!.innerHTML;
+    const r = ph.getBoundingClientRect();
+    from = `inset(${r.top}px ${innerWidth - r.right}px ${innerHeight - r.bottom}px ${r.left}px round 8px)`;
+    panel.hidden = false; state.lenis?.stop(); document.documentElement.style.overflow = 'hidden';
+    if (motion) {
+      gsap.fromTo(panel, { clipPath: from }, { clipPath: 'inset(0px 0px 0px 0px round 0px)', duration: .95, ease: 'expo.inOut' });
+      gsap.fromTo(media.querySelector('.ph>i'), { scale: 1.25 }, { scale: 1, duration: 1.4, ease: 'expo.out' });
+      gsap.from(panel.querySelectorAll('.ap-body > *'), { y: 36, opacity: 0, duration: .8, ease: 'expo.out', stagger: .06, delay: .45 });
+    }
+    close.focus();
+  };
+  const shut = () => {
+    const done = () => { panel.hidden = true; state.lenis?.start(); document.documentElement.style.overflow = ''; opener?.focus(); };
+    if (motion) gsap.to(panel, { clipPath: from, duration: .75, ease: 'expo.inOut', onComplete: done }); else done();
+  };
+  $$('.act').forEach(card => card.querySelector('.act-open')!.addEventListener('click', () => open(card)));
+  close.addEventListener('click', shut);
+  panel.addEventListener('keydown', e => {
+    if (e.key === 'Escape') shut();
+    if (e.key === 'Tab') { const f = focusables(); const first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
+  });
+  add.addEventListener('click', e => {
+    const note = $<HTMLTextAreaElement>('#note');
+    if (!note.value.includes(current)) note.value = (note.value ? note.value.trim() + '\n' : '') + `I'd like to join: ${current}`;
+    petals((e as MouseEvent).clientX, (e as MouseEvent).clientY);
+    shut(); setTimeout(() => scrollToEl($('#book')), 800);
+  });
+  if (!motion) return;
+  $$('.act').forEach((a, i) => gsap.from(a, { y: 90, opacity: 0, rotate: i % 2 ? 2 : -2, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: a, start: 'top 92%', once: true } }));
+}
+
+/* ---------- guestbook: notes drop onto the board, drag to move ---------- */
+function guestbook() {
+  const items = $$('.note, .polaroid');
+  let z = 10;
+  if (fine) items.forEach(n => {
+    let sx = 0, sy = 0, ox = 0, oy = 0, drag = false;
+    n.addEventListener('pointerdown', e => { drag = true; n.setPointerCapture(e.pointerId); sx = e.clientX - ox; sy = e.clientY - oy; n.style.zIndex = String(++z); n.classList.add('lift'); });
+    n.addEventListener('pointermove', e => { if (!drag) return; ox = e.clientX - sx; oy = e.clientY - sy; n.style.translate = `${ox}px ${oy}px`; });
+    const up = () => { drag = false; n.classList.remove('lift'); };
+    n.addEventListener('pointerup', up); n.addEventListener('pointercancel', up);
+  });
+  if (!motion) return;
+  gsap.from(items, { y: -80, rotate: (i: number) => (i % 2 ? 14 : -14), opacity: 0, duration: 1, ease: 'back.out(1.5)', stagger: { each: .07, from: 'random' }, scrollTrigger: { trigger: '#board', start: 'top 80%', once: true } });
+}
+
+/* ---------- getting here ---------- */
+function visit() {
+  const max = Math.max(...TRAVEL.map(t => t[1]));
+  const fmt = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} h${m % 60 ? ' ' + (m % 60) : ''}`);
+  $('#bars').innerHTML = TRAVEL.map(([n, m, hi]) => `<div class="bar${hi ? ' hi' : ''}"><span>${n}</span><span class="fill" style="--w:${(m / max * 100).toFixed(1)}"></span><em>${fmt(m)}</em></div>`).join('');
+  $('#pins').innerHTML = MAP_PINS.map(([n, , , x, y]) => `<circle cx="${x}" cy="${y}" r="17" fill="var(--ink)"/><text x="${x}" y="${y + 7}" fill="var(--bg)">${n}</text>`).join('');
+  $('#legend').innerHTML = MAP_PINS.map(([n, name, min]) => `<li><b>${n}</b>${name}${min ? `<em>${min}</em>` : ''}</li>`).join('');
+  $('#cal').innerHTML = `<div class="cal-bars">${MIST.map(v => `<div class="${v >= 20 ? 'top' : ''}" style="--v:${(v / 22 * 84).toFixed(1)}"><b>${v}</b></div>`).join('')}</div><div class="cal-m" aria-hidden="true">${'JFMAMJJASOND'.split('').map(m => `<span>${m}</span>`).join('')}</div>`;
+  if (!motion) return;
+  gsap.from('#bars .fill', { scaleX: 0, duration: 1.2, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '#bars', start: 'top 85%', once: true } });
+  const route = $('#route'); const rp = { p: 0 };
+  gsap.to(rp, { p: 1, ease: 'none', scrollTrigger: { trigger: route, start: 'top 85%', end: 'top 45%', scrub: .6 }, onUpdate: () => route.style.setProperty('--rp', rp.p.toFixed(3)) });
+  gsap.from('#route li', { y: 20, opacity: 0, stagger: .12, duration: .8, ease: 'expo.out', scrollTrigger: { trigger: route, start: 'top 85%', once: true } });
+  const trail = $<SVGPathElement>('#trail'), L = trail.getTotalLength(), walker = $<SVGCircleElement>('#walker');
+  gsap.set(trail, { strokeDasharray: L, strokeDashoffset: L });
+  const tp = { p: 0 };
+  gsap.to(tp, { p: 1, ease: 'none', scrollTrigger: { trigger: '.map', start: 'top 80%', end: 'bottom 35%', scrub: .8 }, onUpdate: () => { trail.style.strokeDashoffset = String(L * (1 - tp.p)); const pt = trail.getPointAtLength(tp.p * L); walker.setAttribute('cx', String(pt.x)); walker.setAttribute('cy', String(pt.y)); } });
+  gsap.from('#pins circle, #pins text', { scale: 0, transformOrigin: 'center', transformBox: 'fill-box', stagger: .05, duration: .6, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.map', start: 'top 70%', once: true } } as any);
+  gsap.from('.cal-bars div', { scaleY: 0, stagger: .04, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: '#cal', start: 'top 92%', once: true } });
+  gsap.from('.pick li', { x: 40, opacity: 0, stagger: .1, duration: 1, ease: 'expo.out', scrollTrigger: { trigger: '.pick', start: 'top 88%', once: true } });
+}
+
+/* ---------- FAQ: answers slide open, packing list remembered on this device ---------- */
+function faq() {
+  $$<HTMLDetailsElement>('#qa details').forEach(d => {
+    const sum = d.querySelector('summary')!, body = d.querySelector('div') as HTMLElement;
+    sum.addEventListener('click', e => {
+      if (!motion) return;
+      e.preventDefault();
+      if (d.open) { gsap.to(body, { height: 0, opacity: 0, duration: .45, ease: 'power3.inOut', onComplete: () => { d.open = false; gsap.set(body, { clearProps: 'all' }); } }); }
+      else { d.open = true; gsap.fromTo(body, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1, duration: .6, ease: 'expo.out' }); }
+    });
+  });
+  const KEY = 'mf-pack';
+  let saved: string[] = [];
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { /* storage blocked */ }
+  $$<HTMLInputElement>('#pack input').forEach(i => {
+    i.checked = saved.includes(i.value);
+    i.addEventListener('change', () => {
+      const vals = $$<HTMLInputElement>('#pack input').filter(x => x.checked).map(x => x.value);
+      try { localStorage.setItem(KEY, JSON.stringify(vals)); } catch { /* ignore */ }
+    });
+  });
+  if (!motion) return;
+  gsap.from('#qa details', { y: 30, opacity: 0, stagger: .06, duration: .9, ease: 'expo.out', scrollTrigger: { trigger: '#qa', start: 'top 85%', once: true } });
+  gsap.from('.rules li', { scale: .6, opacity: 0, stagger: .06, duration: .7, ease: 'back.out(1.8)', scrollTrigger: { trigger: '.rules', start: 'top 90%', once: true } });
+}
+
+/* ---------- booking ---------- */
+function booking() {
+  const f = $<HTMLFormElement>('#bk'), sel = $<HTMLSelectElement>('#cot'), arr = $<HTMLInputElement>('#arr');
+  const d = new Date(); d.setDate(d.getDate() + 21); arr.value = d.toISOString().slice(0, 10); arr.min = new Date().toISOString().slice(0, 10);
+  const total = () => {
+    const p = +sel.value, n = Math.max(1, Math.min(14, +$<HTMLInputElement>('#nights').value || 1));
+    let sum = 0, sat = 0; const s = new Date(arr.value || Date.now());
+    for (let i = 0; i < n; i++) { const x = new Date(s); x.setDate(s.getDate() + i); if (x.getDay() === 6) { sat++; sum += p * 1.2; } else sum += p; }
+    $('#tot').textContent = euro(sum);
+    $('#totL').textContent = `${euro(p)} × ${n} night${n > 1 ? 's' : ''}${sat ? `, ${sat} at the Saturday rate` : ''}, breakfast included`;
+  };
+  ['input', 'change'].forEach(ev => f.addEventListener(ev, total)); total();
+  $$<HTMLAnchorElement>('[data-cot]').forEach(a => a.addEventListener('click', () => { const o = [...sel.options].find(o => o.text.startsWith(a.dataset.cot!)); if (o) { sel.value = o.value; total(); } }));
+  const setErr = (id: string, msg: string) => { const i = $('#' + id), e = $('#' + id + '-e'); i.setAttribute('aria-invalid', msg ? 'true' : 'false'); e.textContent = msg; };
+  f.addEventListener('submit', ev => {
+    ev.preventDefault();
+    let bad: string | null = null;
+    const chk = (id: string, msg: string) => { setErr(id, msg); if (msg && !bad) bad = id; };
+    chk('arr', !arr.value ? 'Pick the day you arrive.' : arr.value < arr.min ? 'That date has passed. Pick today or later.' : '');
+    const n = +$<HTMLInputElement>('#nights').value; chk('nights', !(n >= 1 && n <= 14) ? 'Stays run 1 to 14 nights.' : '');
+    const g = +$<HTMLInputElement>('#guests').value, cap = +(sel.selectedOptions[0].dataset.cap || 8);
+    chk('guests', !(g >= 1) ? 'Add at least one guest.' : g > cap ? `This cabin sleeps ${cap}. Choose a bigger one or fewer guests.` : '');
+    chk('nm', $<HTMLInputElement>('#nm').value.trim().length < 2 ? 'Add the name the booking should be under.' : '');
+    chk('em', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($<HTMLInputElement>('#em').value.trim()) ? 'Add an email like name@example.com so we can confirm.' : '');
+    if (bad) { const i = $('#' + bad); i.focus(); const w = i.closest('.f')!; w.classList.remove('shake'); void (w as HTMLElement).offsetWidth; w.classList.add('shake'); return; }
+    const b = $<HTMLButtonElement>('#sub'); b.disabled = true; b.firstElementChild!.textContent = 'Checking';
+    setTimeout(() => {
+      b.disabled = false; b.firstElementChild!.textContent = 'Check dates';
+      const dn = $('#done'); dn.hidden = false; dn.innerHTML = '';
+      const t = document.createElement('b'); t.textContent = 'Booking isn’t connected on this page yet.';
+      dn.append(t, document.createTextNode(`Send the same details (${sel.selectedOptions[0].text.split(',')[0]}, arriving ${arr.value}, ${n} night${n > 1 ? 's' : ''}) to stay@mistfold.fr and we’ll confirm within two hours, 8:00-20:00.`));
+      dn.focus();
+      const r = b.getBoundingClientRect(); petals(r.left + r.width / 2, r.top + r.height / 2, 12);
+    }, 700);
+  });
+}
+
+/* ---------- footer wordmark ---------- */
+function footer() {
+  const word = $('#word');
+  word.innerHTML = 'Mistfold'.split('').map(ch => `<span>${ch}</span>`).join('');
+  const fit = () => { word.style.fontSize = '100px'; const w = word.getBoundingClientRect().width, t = word.parentElement!.clientWidth; word.style.fontSize = (100 * t * .995 / w) + 'px'; };
+  fit(); fontsReady().then(() => { fit(); ScrollTrigger.refresh(); }); new ResizeObserver(fit).observe($('#foot'));
+  if (!motion) return;
+  gsap.from('#word span', { yPercent: 110, rotate: 8, duration: 1.2, ease: 'expo.out', stagger: .04, scrollTrigger: { trigger: '#word', start: 'top 98%', once: true } });
+}
+
+export function setupSections() {
+  visit(); roller(); cabins(); farm(); kitchen(); day(); seasons(); activities(); guestbook(); faq(); booking(); footer();
+  if (motion) {
+    pictureReveals();
+    fontsReady().then(() => {
+      rectReveal($('#statement'), 'top 80%');
+      $$('h2').forEach(h => { if (!h.classList.contains('sr')) rectReveal(h); });
+      ScrollTrigger.refresh();
+    });
+  }
+}
