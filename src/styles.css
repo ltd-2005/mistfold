@@ -106,7 +106,9 @@ html:not(.js) .intro{display:none}
 .hp{position:absolute;inset:0;opacity:0}
 .hp img,.hero-fg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-fg{pointer-events:none}
-.hero-fg img{object-position:50% 100%}
+/* the balcony rail is a cut-out strip: full width, pinned to the bottom, lower rail tucked out of view so the chalets stay visible */
+.hero-fg img{top:auto;bottom:0;height:auto;transform:translateY(38%)}
+@media(max-width:700px){.hero-fg img{width:170%;left:-35%;transform:translateY(30%)}}
 #fog{pointer-events:none}
 .hero-scrim{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--scrim,rgba(237,241,236,.55)) 0%,transparent 58%),linear-gradient(180deg,var(--scrim,rgba(237,241,236,.4)) 0%,transparent 34%)}
 .hero-copy{position:relative;z-index:3;padding-top:calc(120px + env(safe-area-inset-top,0px));max-width:min(1100px,100%)}
@@ -468,3 +470,5 @@ form.bk{background:var(--bg2);border-radius:8px;padding:clamp(22px,3vw,40px);dis
 
 /* hero copy waits behind the window until the intro hands over */
 .intro-on .hero-copy,.intro-on .dial{opacity:0!important;visibility:hidden!important}
+/* real photos carry their own haze, so the drawn mist only adds a touch */
+.hero.has-photos #fog{opacity:.45}
