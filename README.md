@@ -59,3 +59,7 @@ Netlify: connect the folder or repo, and `netlify.toml` already sets the build c
 - The booking form is not connected. It checks the fields and then tells the guest to email stay@mistfold.fr. To connect it on Netlify, add `data-netlify="true"` and a `name` to the form.
 - Everything respects reduced motion: the intro is skipped and reveals show their end state.
 - The custom cursor only appears on a mouse or trackpad at 1024 px and wider.
+
+## On phones
+
+Under 760 px wide, or on any touch screen, the page runs lighter: native touch scrolling (no Lenis), no pinned or scrubbed scroll scenes (the word roller cycles by itself instead), no parallax, mist painted at half rate and half resolution, no custom cursor or hover effects, and no backdrop blur on the header. Things to do and the guestbook become swipeable rows, the day timeline, packing list and map legend fold behind a "Show" button (`class="fold"` with `data-fold="label"`), and a full-screen menu replaces the hidden nav under 860 px.

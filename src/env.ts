@@ -1,6 +1,9 @@
 import type Lenis from 'lenis';
 
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const coarse = matchMedia('(pointer: coarse)').matches;
+// phones and tablets: lighter motion, no pinned scroll scenes, no scrubbed parallax
+export const compact = coarse || matchMedia('(max-width: 760px)').matches;
 export const fine = matchMedia('(hover:hover) and (pointer:fine) and (min-width:1024px)').matches;
 const nav: any = navigator;
 export const lowPower = (nav.hardwareConcurrency || 8) <= 4 || (nav.deviceMemory || 8) <= 4 || !!(nav.connection && nav.connection.saveData);

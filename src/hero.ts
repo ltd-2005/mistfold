@@ -1,6 +1,6 @@
 // "The pointer is the sun": the balcony view moves from dawn to night as the pointer crosses the hero.
 import gsap from 'gsap';
-import { $, $$, reduced, fine, lowPower, mix, rnd } from './env';
+import { $, $$, reduced, fine, lowPower, compact, mix, rnd } from './env';
 import { TIME_KEYS, TIME_PAL, TIME_FOG, TIME_MIN, TIME_LABEL } from './data';
 import { buildScene } from './scene';
 
@@ -84,7 +84,7 @@ function paint() {
 
 /* ---- mist: tileable noise drawn at quarter resolution, parted gently by the pointer ---- */
 const cv = $<HTMLCanvasElement>('#fog'), cx = cv.getContext('2d')!;
-const SC = lowPower ? 6 : 4, CELL = 14;
+const SC = compact ? 8 : lowPower ? 6 : 4, CELL = 14;
 let W = 0, H = 0, fw = 0, fh = 0, gw = 0, gh = 0, field = new Float32Array(1);
 const fcv = document.createElement('canvas'), fctx = fcv.getContext('2d')!;
 let fimg: ImageData;
@@ -153,6 +153,7 @@ function drawFog(now: number, dt: number) {
 
 /* ---- loop ---- */
 const qFar = { x: 0, y: 0 };
+let lastPk = '', fogTick = 0;
 function frame(now: number) {
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   // idle: the day plays slowly by itself
@@ -168,9 +169,13 @@ function frame(now: number) {
     scene.mid.setAttribute('transform', `translate(${(-px * 22).toFixed(2)} ${(-py * 9).toFixed(2)})`);
     scene.near.setAttribute('transform', `translate(${(-px * 40).toFixed(2)} ${(-py * 14).toFixed(2)})`);
   }
-  heroPhotos.style.transform = `translate3d(${(-px * 12).toFixed(2)}px,${(-py * 8).toFixed(2)}px,0) scale(1.04)`;
-  fg.style.transform = `translate3d(${(-px * 34).toFixed(2)}px,${(-py * 16).toFixed(2)}px,0) scale(1.06)`;
-  drawFog(now, dt);
+  const pk = px.toFixed(3) + py.toFixed(3);
+  if (pk !== lastPk) { // only touch the layers when the parallax actually moved (it never does on touch screens)
+    lastPk = pk;
+    heroPhotos.style.transform = `translate3d(${(-px * 12).toFixed(2)}px,${(-py * 8).toFixed(2)}px,0) scale(1.04)`;
+    fg.style.transform = `translate3d(${(-px * 34).toFixed(2)}px,${(-py * 16).toFixed(2)}px,0) scale(1.06)`;
+  }
+  if (!compact || (++fogTick & 1)) drawFog(now, dt); // phones paint the mist at half rate
   if (running) requestAnimationFrame(frame);
 }
 function start() { if (!running && visible && !document.hidden && !reduced) { running = true; last = performance.now(); requestAnimationFrame(frame); } }

@@ -52,8 +52,22 @@
     <a href="#faq"><span data-roll="FAQ">FAQ</span></a>
   </nav>
   <a class="btn small" href="#book" data-mag><span>Check dates</span></a>
+  <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
   <div class="prog" aria-hidden="true"></div>
 </header>
+<div class="menu" id="menu" inert>
+  <nav aria-label="Sections">
+    <a href="#cottages">Cabins</a>
+    <a href="#farm">The farm</a>
+    <a href="#do">Things to do</a>
+    <a href="#visit">Getting here</a>
+    <a href="#faq">Questions</a>
+  </nav>
+  <div class="menu-foot">
+    <a class="btn" href="#book"><span>Check dates</span></a>
+    <p>Chemin du Lac, Saint-Aubert<br>Reception daily 8:00-20:00<br><a href="tel:+33479550148">+33 4 79 55 01 48</a></p>
+  </div>
+</div>
 
 <main id="main" tabindex="-1">
 
@@ -247,7 +261,7 @@
       <span class="t" aria-hidden="true"><span id="clockT">06:30</span></span>
       <p class="lab" id="clockL">The lake is still under mist. Coffee on the balcony.</p>
     </div>
-    <ol class="steps" id="steps">
+    <ol class="steps fold" id="steps" data-fold="Show the whole day" style="--fold:640px">
       <li class="step" data-t="06:30"><span class="tm mono">06:30</span><div><h3>Mist on the water</h3><p>The valley fills overnight. From the balcony you see the tops of the spruces and nothing else. The coffee is already in your cabin.</p><div class="ph" data-img="12-day-balcony-mist" style="--a:#E3E7E6;--b:#98AAAA;--r:3/2" data-r="clipL"><i></i><span>Balcony rail, a mug, and a white valley below</span></div></div></li>
       <li class="step" data-t="06:45"><span class="tm mono">06:45</span><div><h3>Lake walk with the dogs</h3><p>Myrtille and Gaspard lead the 3.1 km loop. Boots are by the door if you didn't pack any.</p></div></li>
       <li class="step" data-t="07:00"><span class="tm mono">07:00</span><div><h3>Milking and the morning feed</h3><p>Cows first, then the sheep. The milk goes straight to Odile's kitchen.</p></div></li>
@@ -382,7 +396,7 @@
           <text x="720" y="520" font-family="JetBrains Mono, monospace" font-size="16" text-anchor="middle" fill="var(--ink)">N</text>
         </svg>
       </div>
-      <ol class="legend" id="legend"></ol>
+      <ol class="legend fold" id="legend" data-fold="Show all eight places" style="--fold:150px"></ol>
     </div>
     <div class="how">
       <h3>Pickup and transfers</h3>
@@ -426,7 +440,7 @@
       <div class="pack" id="pack">
         <h3>What to pack</h3>
         <p class="small">Tick things off as you go. Your list stays on this device.</p>
-        <ul>
+        <ul class="fold" data-fold="Show the full list" style="--fold:176px">
           <li><label><input type="checkbox" value="layer"><span>A warm layer for 7:00</span></label></li>
           <li><label><input type="checkbox" value="rain"><span>Rain jacket</span></label></li>
           <li><label><input type="checkbox" value="boots"><span>Boots that can get muddy</span></label></li>

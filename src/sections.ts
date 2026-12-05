@@ -1,6 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { $, $$, reduced, fine, state, euro, scrollToEl, fontsReady } from './env';
+import { $, $$, reduced, fine, compact, state, euro, scrollToEl, fontsReady } from './env';
 import { SEASON_PAL, MAP_PINS, MIST, TRAVEL } from './data';
 import { buildScene, applyPal } from './scene';
 import { petals } from './fx';
@@ -102,7 +102,7 @@ function pictureReveals() {
     whenSeen(b, .92, () => gsap.to(o, { v: end, duration: 1.6, ease: 'power3.out', onUpdate: () => { b.textContent = Math.round(o.v).toLocaleString('en-US') + suffix; }, onComplete: () => { b.textContent = txt; } }));
   });
   // parallax on large pictures
-  $$('.about-ph .ph>i, .trav-ph .ph>i, .book-side .ph>i, .faq-ph .ph>i').forEach(i => gsap.fromTo(i, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: i.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
+  if (!compact) $$('.about-ph .ph>i, .trav-ph .ph>i, .book-side .ph>i, .faq-ph .ph>i').forEach(i => gsap.fromTo(i, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: i.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } }));
 }
 
 /* ---------- roller ---------- */
@@ -115,6 +115,15 @@ function roller() {
   };
   paint(); addEventListener('resize', paint);
   if (!motion) return;
+  if (compact) { // no pinned scroll scene on phones: the words advance by themselves while the section is on screen
+    let k = 0, timer = 0;
+    const step = () => { if (k >= N - 1) { k = 0; rp.i = 0; paint(); } k++; gsap.to(rp, { i: k, duration: .75, ease: 'power3.inOut', onUpdate: paint }); };
+    new IntersectionObserver(es => {
+      if (es[0].isIntersecting) { if (!timer) timer = window.setInterval(step, 1700); }
+      else { clearInterval(timer); timer = 0; }
+    }).observe($('#roller'));
+    return;
+  }
   gsap.to(rp, { i: N - 1, ease: 'none', onUpdate: paint, scrollTrigger: { trigger: '#roller', start: 'top top', end: '+=240%', pin: true, scrub: .6, snap: { snapTo: 1 / (N - 1), duration: { min: .15, max: .4 }, ease: 'power2.out' } } });
 }
 
@@ -185,7 +194,7 @@ function farm() {
     p.addEventListener('focus', () => { if (!matchMedia('(max-width:900px)').matches) open(p); });
   });
   if (!motion) return;
-  gsap.fromTo('#farm', { clipPath: 'inset(0% 5% 0% 5% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '#farm', start: 'top 95%', end: 'top 10%', scrub: .6 } });
+  if (!compact) gsap.fromTo('#farm', { clipPath: 'inset(0% 5% 0% 5% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '#farm', start: 'top 95%', end: 'top 10%', scrub: .6 } });
   enter('#acc .pan', { y: 120, opacity: 0, stagger: .08, duration: 1.2, ease: 'expo.out' }, '#acc', .85);
 }
 
@@ -263,7 +272,7 @@ function seasons() {
     st = ScrollTrigger.create({ trigger: '#seaPin', start: 'top top', end: '+=260%', pin: true, scrub: true, onUpdate: s => set(Math.min(3, Math.floor(s.progress * 4))) });
     return () => { st?.kill(); st = null; };
   });
-  gsap.fromTo('#seaStage', { clipPath: 'inset(8% 8% 8% 8% round 40px)' }, { clipPath: 'inset(0% 0% 0% 0% round 8px)', ease: 'none', scrollTrigger: { trigger: '#seasons', start: 'top 90%', end: 'top 10%', scrub: .6 } });
+  if (!compact) gsap.fromTo('#seaStage', { clipPath: 'inset(8% 8% 8% 8% round 40px)' }, { clipPath: 'inset(0% 0% 0% 0% round 8px)', ease: 'none', scrollTrigger: { trigger: '#seasons', start: 'top 90%', end: 'top 10%', scrub: .6 } });
 }
 
 /* ---------- activities: cards open into a full panel ---------- */
@@ -448,7 +457,7 @@ function footer() {
   const fit = () => { word.style.fontSize = '100px'; const w = word.getBoundingClientRect().width, t = word.parentElement!.clientWidth; word.style.fontSize = (100 * t * .995 / w) + 'px'; };
   fit(); fontsReady().then(() => { fit(); ScrollTrigger.refresh(); }); new ResizeObserver(fit).observe($('#foot'));
   if (!motion) return;
-  gsap.fromTo('#footBg', { yPercent: -8, scale: 1.14 }, { yPercent: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '#foot', start: 'top bottom', end: 'bottom bottom', scrub: .6 } });
+  if (!compact) gsap.fromTo('#footBg', { yPercent: -8, scale: 1.14 }, { yPercent: 0, scale: 1, ease: 'none', scrollTrigger: { trigger: '#foot', start: 'top bottom', end: 'bottom bottom', scrub: .6 } });
   enter('#word span', { yPercent: 110, rotate: 8, duration: 1.2, ease: 'expo.out', stagger: .04 }, '#word', .98);
 }
 
