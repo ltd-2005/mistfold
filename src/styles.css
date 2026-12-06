@@ -581,3 +581,8 @@ form.bk{background:var(--bg2);border-radius:8px;padding:clamp(22px,3vw,40px);dis
   .note:hover,.polaroid:hover{rotate:var(--rot);scale:1;box-shadow:0 10px 22px -12px rgba(40,25,10,.6)}
   .act-open:hover{box-shadow:none}
 }
+/* farm panels: promoted to their own layers ahead of the first hover (set from sections.ts while they are near the viewport) */
+.acc.warm .pan{will-change:flex-grow}
+.acc.warm .pan .ph>img,.acc.warm .pan .ph>i{will-change:transform}
+.acc.warm .pan-body{will-change:grid-template-rows,opacity}
+.acc.warm .pan-in h3{will-change:font-variation-settings}

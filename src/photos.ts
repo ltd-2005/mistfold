@@ -92,7 +92,7 @@ export function setupPhotos() {
   jobs.forEach((_, el) => io.observe(el));
 
   // warm the rest once the hero is in and the page has settled, three at a time, nearest first
-  if (slowNet()) return;
+  const slow = slowNet();
   const start = () => idle(() => {
     const worker = async (): Promise<void> => {
       const y = scrollY;
@@ -103,5 +103,8 @@ export function setupPhotos() {
     };
     worker(); worker(); worker();
   });
-  Promise.all(hero).then(() => (document.readyState === 'complete' ? start() : addEventListener('load', start, { once: true })));
+  // the farm panels animate on first hover, so their photos and the display font's width axis are ready before anyone gets there:
+  // they load right behind the hero, ahead of the idle queue
+  (document as any).fonts?.load?.('500 40px Anybody');
+  Promise.all(hero).then(() => Promise.all($$('#acc .ph[data-img]').map(run))).then(() => { if (!slow) document.readyState === "complete" ? start() : addEventListener("load", start, { once: true }); });
 }

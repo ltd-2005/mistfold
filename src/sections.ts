@@ -193,6 +193,9 @@ function farm() {
     if (fine) p.addEventListener('mouseenter', () => open(p));
     p.addEventListener('focus', () => { if (!matchMedia('(max-width:900px)').matches) open(p); });
   });
+  // while the panels are within two screens, keep them on their own GPU layers, so the very first hover is as smooth as the rest
+  const acc = $('#acc');
+  new IntersectionObserver(es => acc.classList.toggle('warm', es[es.length - 1].isIntersecting), { rootMargin: '200% 0px' }).observe(acc);
   if (!motion) return;
   if (!compact) gsap.fromTo('#farm', { clipPath: 'inset(0% 5% 0% 5% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '#farm', start: 'top 95%', end: 'top 10%', scrub: .6 } });
   enter('#acc .pan', { y: 120, opacity: 0, stagger: .08, duration: 1.2, ease: 'expo.out' }, '#acc', .85);
