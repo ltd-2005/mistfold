@@ -13,11 +13,15 @@ let checkQueued = 0;
 function checkPending() {
   checkQueued = 0;
   const vh = innerHeight;
+  if (!pending.length) return;
+  const rects = pending.map(q => q.el.getBoundingClientRect()); // read all first, then run the writes
+  const due: (() => void)[] = [];
   for (let i = pending.length - 1; i >= 0; i--) {
-    const q = pending[i], r = q.el.getBoundingClientRect();
+    const q = pending[i], r = rects[i];
     // in view at the trigger line, or already scrolled past (a jump link or a fast fling)
-    if (r.top < vh * q.at && (r.bottom > 0 || r.top < 0)) { pending.splice(i, 1); q.fn(); }
+    if (r.top < vh * q.at && (r.bottom > 0 || r.top < 0)) { pending.splice(i, 1); due.push(q.fn); }
   }
+  due.forEach(f => f());
 }
 const queueCheck = () => { if (!checkQueued) checkQueued = requestAnimationFrame(checkPending); };
 addEventListener('scroll', queueCheck, { passive: true });
@@ -170,10 +174,11 @@ function cabins() {
   const depth = () => {
     raf = 0;
     if (innerWidth < 900) return;
-    const mid = track.scrollLeft + track.clientWidth / 2, base = cards[0].offsetLeft;
-    cards.forEach(c => {
-      const ctr = c.offsetLeft - base + c.offsetWidth / 2 + parseFloat(getComputedStyle(track).paddingLeft || '0');
-      const d = Math.max(-1, Math.min(1, (ctr - mid) / track.clientWidth));
+    const mid = track.scrollLeft + track.clientWidth / 2, base = cards[0].offsetLeft, cw = track.clientWidth;
+    const pad = parseFloat(getComputedStyle(track).paddingLeft || '0');
+    const ds = cards.map(c => Math.max(-1, Math.min(1, (c.offsetLeft - base + c.offsetWidth / 2 + pad - mid) / cw)));
+    cards.forEach((c, n) => {
+      const d = ds[n];
       c.style.setProperty('--d', Math.abs(d).toFixed(3));
       const i = c.querySelector<HTMLElement>('.ph>img, .ph>i'); if (i) i.style.setProperty('--dx', (d * 6).toFixed(2) + '%');
     });
