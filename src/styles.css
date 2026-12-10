@@ -605,21 +605,18 @@ p strong,dd strong,blockquote strong,.qa strong{font-weight:650;color:var(--ink)
 
 /* ---- marquees ---- */
 .mq{overflow:hidden;padding:clamp(20px,3.2vw,44px) 0;border-block:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-.mq-track{display:flex;align-items:center;width:max-content;animation:mq var(--dur,60s) linear infinite;will-change:transform}
+.mq-track{display:flex;align-items:center;gap:clamp(14px,1.8vw,28px);width:max-content;animation:mq var(--dur,60s) linear infinite;will-change:transform}
 .mq[data-dir="-1"] .mq-track{animation-direction:reverse}
 .mq.off .mq-track{animation-play-state:paused}
-@keyframes mq{to{transform:translate3d(-50%,0,0)}}
-.mw{display:inline-grid;flex:none;margin-right:.35em;font:400 clamp(44px,7vw,110px)/1.05 "Anybody",sans-serif;font-variation-settings:"wdth" 96;letter-spacing:-.04em;white-space:nowrap;color:var(--ink);cursor:default;transition:font-weight .45s var(--settle),color .35s var(--quiet),-webkit-text-stroke-color .35s}
-.mw::after{content:attr(data-t);font-weight:800;height:0;overflow:hidden;visibility:hidden} /* reserves the heavy width, so hovering never moves a neighbour */
-.mw.o{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
-.pill{flex:none;width:clamp(96px,11vw,170px);aspect-ratio:16/7;margin-right:.5em;border-radius:99px;overflow:hidden;background:var(--bg3);transition:transform .6s var(--settle),filter .5s}
+@keyframes mq{to{transform:translate3d(var(--shift,-50%),0,0)}} /* --shift is set in px by kinetic.ts, so a hovered word growing never nudges the track */
+.mw{display:block;flex:none;font:400 clamp(44px,7vw,110px)/1.05 "Anybody",sans-serif;font-variation-settings:"wdth" 96;letter-spacing:-.04em;white-space:nowrap;color:var(--ink);cursor:default;transition:font-weight .45s var(--settle),color .35s var(--quiet)}
+.pill{flex:none;width:clamp(96px,11vw,170px);aspect-ratio:16/7;border-radius:99px;overflow:hidden;background:var(--bg3);transition:transform .6s var(--settle),filter .5s}
 .pill img{display:block;width:100%;height:100%;object-fit:cover}
 @media(hover:hover) and (pointer:fine){
   .mq:hover .mq-track{animation-play-state:paused}
-  .mw:hover{font-weight:800;color:var(--accent);-webkit-text-stroke-color:var(--accent)}
-  .mw:nth-of-type(3n+2):hover{color:var(--blk);-webkit-text-stroke-color:var(--blk)}
-  .mw:nth-of-type(3n):hover{color:var(--larch);-webkit-text-stroke-color:var(--larch)}
-  .mw.o:hover{color:transparent}
+  .mw:hover{font-weight:800;color:var(--accent)}
+  .mw:nth-of-type(3n+2):hover{color:var(--blk)}
+  .mw:nth-of-type(3n):hover{color:var(--larch)}
   .pill:hover{transform:scale(1.07) rotate(-2.5deg)}
 }
 @media(prefers-reduced-motion:reduce){.mq-track{animation:none}}
