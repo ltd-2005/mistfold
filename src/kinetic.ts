@@ -104,7 +104,36 @@ function pointerDepth() {
   sec.addEventListener('pointerleave', () => items.forEach(it => { it.qx(0); it.qy(0); }));
 }
 
+/* ---- marquees: words and photo pills drift sideways; hovering a word thickens it and shifts its colour ---- */
+function marquees() {
+  $$('.mq').forEach(mq => {
+    const items = mq.dataset.mq!.split('|');
+    const set = document.createDocumentFragment();
+    items.forEach((t, i) => {
+      if (t[0] === '#') {
+        const p = document.createElement('span'); p.className = 'pill';
+        const im = new Image(); im.src = `img/pill/${t.slice(1)}.webp`; im.alt = ''; im.width = 160; im.height = 70; im.loading = 'lazy'; im.decoding = 'async';
+        p.append(im); set.append(p);
+      } else {
+        const w = document.createElement('span'); w.className = 'mw' + (i % 4 === 0 ? ' o' : ''); w.dataset.t = t; w.textContent = t; set.append(w);
+      }
+    });
+    const track = document.createElement('div'); track.className = 'mq-track';
+    track.append(set.cloneNode(true));
+    mq.append(track);
+    // repeat the set until one half is wider than the screen, then double it so the loop has no seam
+    const one = track.scrollWidth || 1;
+    const reps = Math.max(1, Math.ceil((innerWidth * 1.1) / one));
+    const half = document.createDocumentFragment();
+    for (let r = 0; r < reps; r++) half.append(set.cloneNode(true));
+    track.replaceChildren(half.cloneNode(true), half);
+    mq.style.setProperty('--dur', Math.max(30, Math.round(+(mq.dataset.dur || 60) * reps * one / 1400)) + 's');
+    if (!reduced) new IntersectionObserver(([e]) => mq.classList.toggle('off', !e.isIntersecting), { rootMargin: '50px' }).observe(mq);
+  });
+}
+
 export function setupKinetic() {
+  marquees();
   if (reduced) return;
   scrollLean(); ripple(); scrollDepth(); pointerDepth();
 }

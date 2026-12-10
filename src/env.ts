@@ -34,3 +34,21 @@ export function mix(a: string | number, b: string | number, t: number): string {
   const A = hx(a as string), B = hx(b as string);
   return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');
 }
+
+// Scroll lock that keeps the scrollbar on screen: the page never switches to overflow:hidden, so nothing
+// shifts when an overlay opens or closes. Scrolling is blocked in JS instead, except inside [data-scroll-ok].
+let lockY: number | null = null;
+const blockEvt = (e: Event) => { if (!(e.target as Element | null)?.closest?.('[data-scroll-ok]')) e.preventDefault(); };
+const blockKey = (e: KeyboardEvent) => { if ([' ', 'PageUp', 'PageDown', 'Home', 'End', 'ArrowUp', 'ArrowDown'].includes(e.key) && !(e.target as Element).closest?.('input,textarea,select,[data-scroll-ok]')) e.preventDefault(); };
+const holdY = () => { if (lockY !== null && scrollY !== lockY) scrollTo(0, lockY); }; // scrollbar thumb drags snap back
+export function lockScroll(on: boolean) {
+  if (on === (lockY !== null)) return;
+  const o = { passive: false } as AddEventListenerOptions;
+  if (on) {
+    lockY = scrollY; state.lenis?.stop();
+    addEventListener('wheel', blockEvt, o); addEventListener('touchmove', blockEvt, o); addEventListener('keydown', blockKey); addEventListener('scroll', holdY);
+  } else {
+    removeEventListener('wheel', blockEvt, o as any); removeEventListener('touchmove', blockEvt, o as any); removeEventListener('keydown', blockKey); removeEventListener('scroll', holdY);
+    lockY = null; state.lenis?.start();
+  }
+}

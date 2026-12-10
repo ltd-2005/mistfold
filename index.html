@@ -55,7 +55,7 @@
   <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu"><span class="sr">Menu</span><i aria-hidden="true"></i><i aria-hidden="true"></i></button>
   <div class="prog" aria-hidden="true"></div>
 </header>
-<div class="menu" id="menu" inert>
+<div class="menu" id="menu" inert data-scroll-ok>
   <nav aria-label="Sections">
     <a href="#cottages">Cabins</a>
     <a href="#farm">The farm</a>
@@ -125,10 +125,12 @@
   </div>
 </section>
 
+<div class="mq" data-mq="Larch cabins|#02|Warm milk|#08|Wood stoves|#14|Lake mist|#21|Fresh eggs|#17|Slow mornings|#13" data-dir="1" data-dur="60" aria-hidden="true"></div>
+
 <section class="cottages band" id="cottages" aria-labelledby="cot-h">
   <div class="cot-head wrap">
     <h2 id="cot-h">Five ways to sleep in the mountains</h2>
-    <p class="lead">Every cabin faces the lake and has a wood stove, a balcony and breakfast from the farm kitchen. Saturday nights add 20%.</p>
+    <p class="lead">Every cabin faces the lake and has a wood stove, a balcony and <strong>breakfast from the farm kitchen</strong>. <mark class="hl">Saturday nights add 20%</mark>.</p>
   </div>
   <div class="track-wrap" id="trackWrap">
     <div class="track wrap" id="track" role="region" aria-roledescription="carousel" aria-label="Cabins" tabindex="0">
@@ -178,36 +180,38 @@
 <section class="farm band wrap" id="farm" aria-labelledby="farm-h">
   <div class="farm-head">
     <h2 id="farm-h">Sixty-three neighbours, most of them woolly</h2>
-    <p class="lead">Feed, brush, walk and cuddle them at set times. Margaux runs the farm and will tell you who bites (one goat, not on this list).</p>
+    <p class="lead">Feed, brush, walk and cuddle them at set times. <strong>Margaux runs the farm</strong> and will tell you <mark class="hl">who bites (one goat, not on this list)</mark>.</p>
   </div>
   <div class="acc" id="acc">
     <button class="pan on" type="button" aria-expanded="true">
       <div class="ph" data-img="07-farm-sheep" style="--a:#E6E0CE;--b:#857553"><i></i><span>Guests' hands feeding the flock with hay</span></div>
       <div class="pan-in"><span class="count mono">23 sheep</span><h3>Sheep</h3>
-        <div class="pan-body"><div><p>Led by Flocon, who hears the feed bucket from the far meadow. Brush them after lunch; they lean in.</p><ul><li>Feeding 7:30 and 17:00</li><li>Shearing in May</li></ul></div></div></div>
+        <div class="pan-body"><div><p>Led by Flocon, who <strong>hears the feed bucket from the far meadow</strong>. Brush them after lunch; they lean in.</p><ul><li>Feeding 7:30 and 17:00</li><li>Shearing in May</li></ul></div></div></div>
     </button>
     <button class="pan" type="button" aria-expanded="false">
       <div class="ph" data-img="08-farm-cows" style="--a:#B9CF8E;--b:#5A3A2A"><i></i><span>Red-and-white Abondance cows with bells on the upper meadow</span></div>
       <div class="pan-in"><span class="count mono">14 cows</span><h3>Cows</h3>
-        <div class="pan-body"><div><p>Abondance cows, red and white, each with her own bell. Help with milking at 7:00, then drink it at breakfast.</p><ul><li>Milking 7:00</li><li>Ages 6 and up</li></ul></div></div></div>
+        <div class="pan-body"><div><p>Abondance cows, red and white, each with her own bell. <strong>Help with milking at 7:00</strong>, then drink it at breakfast.</p><ul><li>Milking 7:00</li><li>Ages 6 and up</li></ul></div></div></div>
     </button>
     <button class="pan" type="button" aria-expanded="false">
       <div class="ph" data-img="09-farm-dogs" style="--a:#D3B98C;--b:#3F3022"><i></i><span>Two farm dogs running ahead on the lake path at sunrise</span></div>
       <div class="pan-in"><span class="count mono">2 dogs</span><h3>Dogs</h3>
-        <div class="pan-body"><div><p>Myrtille and Gaspard walk the lake loop with anyone awake at 6:45. They wait at the gate either way.</p><ul><li>Lake walk 6:45</li><li>3.1 km loop</li></ul></div></div></div>
+        <div class="pan-body"><div><p>Myrtille and Gaspard walk the lake loop with anyone awake at 6:45. <mark class="hl">They wait at the gate either way.</mark></p><ul><li>Lake walk 6:45</li><li>3.1 km loop</li></ul></div></div></div>
     </button>
     <button class="pan" type="button" aria-expanded="false">
       <div class="ph" data-img="10-farm-cats" style="--a:#CDBFAE;--b:#564638"><i></i><span>Tabby cat asleep on a sunny balcony step, larch grain close up</span></div>
       <div class="pan-in"><span class="count mono">5 cats</span><h3>Cats</h3>
-        <div class="pan-body"><div><p>Barn cats who choose their guests. Reblochon, the tabby, sleeps in the Hayloft and will not be talked out of it.</p><ul><li>Whenever they like</li><li>Please don't feed them</li></ul></div></div></div>
+        <div class="pan-body"><div><p><strong>Barn cats who choose their guests</strong>. Reblochon, the tabby, sleeps in the Hayloft and <mark class="hl">will not be talked out of it</mark>.</p><ul><li>Whenever they like</li><li>Please don't feed them</li></ul></div></div></div>
     </button>
     <button class="pan" type="button" aria-expanded="false">
       <div class="ph" data-img="11-farm-hamsters" style="--a:#E8D8BD;--b:#957552"><i></i><span>Small hands holding a golden hamster over a tray of hay</span></div>
       <div class="pan-in"><span class="count mono">19 hamsters and rabbits</span><h3>Hamsters</h3>
-        <div class="pan-body"><div><p>The small-animal house is for children and gentle hands: quiet voices, sitting on the floor, carrots from the garden.</p><ul><li>Open 9:00-11:00 and 15:00-17:00</li><li>With a keeper</li></ul></div></div></div>
+        <div class="pan-body"><div><p>The small-animal house is for children and gentle hands: quiet voices, sitting on the floor, <strong>carrots from the garden</strong>.</p><ul><li>Open 9:00-11:00 and 15:00-17:00</li><li>With a keeper</li></ul></div></div></div>
     </button>
   </div>
 </section>
+
+<div class="mq" data-mq="Sixty-three neighbours|#07|Feed the flock|#09|Brush a sheep|#10|Barn bells|#08|Gentle hands|#18" data-dir="-1" data-dur="64" aria-hidden="true"></div>
 
 <section class="kitchen band wrap" id="kitchen" aria-labelledby="kit-h">
   <div class="kit-grid">
@@ -216,7 +220,7 @@
     </figure>
     <div class="kit-copy">
       <h2 id="kit-h">Breakfast walks about forty metres</h2>
-      <p class="lead">Milk from the barn, eggs from the hen run, cheese from our own cellar. Odile starts cooking at 6:45; you eat from 8:00.</p>
+      <p class="lead">Milk from the barn, eggs from the hen run, cheese from our own cellar. <strong>Odile starts cooking at 6:45</strong>; <mark class="hl">you eat from 8:00</mark>.</p>
       <div class="menu" id="menu">
         <div class="menu-in" id="menuIn">
           <div class="face menu-f">
@@ -262,15 +266,15 @@
       <p class="lab" id="clockL">The lake is still under mist. Coffee on the balcony.</p>
     </div>
     <ol class="steps fold" id="steps" data-fold="Show the whole day" style="--fold:640px">
-      <li class="step" data-t="06:30"><span class="tm mono">06:30</span><div><h3>Mist on the water</h3><p>The valley fills overnight. From the balcony you see the tops of the spruces and nothing else. The coffee is already in your cabin.</p><div class="ph" data-img="12-day-balcony-mist" style="--a:#E3E7E6;--b:#98AAAA;--r:3/2" data-r="halftone"><i></i><span>Balcony rail, a mug, and a white valley below</span></div></div></li>
-      <li class="step" data-t="06:45"><span class="tm mono">06:45</span><div><h3>Lake walk with the dogs</h3><p>Myrtille and Gaspard lead the 3.1 km loop. Boots are by the door if you didn't pack any.</p></div></li>
-      <li class="step" data-t="07:00"><span class="tm mono">07:00</span><div><h3>Milking and the morning feed</h3><p>Cows first, then the sheep. The milk goes straight to Odile's kitchen.</p></div></li>
-      <li class="step" data-t="08:00"><span class="tm mono">08:00</span><div><h3>Breakfast at the long table</h3><p>Bread from the village, our own tomme and butter, eggs from the hen run.</p></div></li>
-      <li class="step" data-t="10:00"><span class="tm mono">10:00</span><div><h3>Up to the alpage</h3><p>A 40-minute walk to the summer pasture, where the cheese is made in a copper cauldron over a wood fire.</p></div></li>
-      <li class="step" data-t="13:00"><span class="tm mono">13:00</span><div><h3>Lunch, then nothing much</h3><p>Croûte au fromage and salad from the garden. Then a nap, a kayak or a book on the jetty.</p></div></li>
-      <li class="step" data-t="17:00"><span class="tm mono">17:00</span><div><h3>Evening feed</h3><p>Children take the carrots round the small-animal house. The light goes gold on the peaks.</p></div></li>
-      <li class="step" data-t="19:00" data-night><span class="tm mono">19:00</span><div><h3>Fire pit and diots</h3><p>Savoie sausages and potatoes in the coals, a bottle of Mondeuse if you want one, blankets on every bench.</p><div class="ph" data-img="14-fire-pit-night" style="--a:#3A3434;--b:#C06E36;--r:3/2" data-r="circle"><i></i><span>Benches round the stone fire pit, embers, string lights, peaks in blue dusk</span></div></div></li>
-      <li class="step" data-t="22:00" data-night><span class="tm mono">22:00</span><div><h3>Quiet hours</h3><p>The stove ticks, a cowbell somewhere up the slope, and nothing else until morning.</p></div></li>
+      <li class="step" data-t="06:30"><span class="tm mono">06:30</span><div><h3>Mist on the water</h3><p>The valley fills overnight. From the balcony you see the tops of the spruces and nothing else. <mark class="hl">The coffee is already in your cabin.</mark></p><div class="ph" data-img="12-day-balcony-mist" style="--a:#E3E7E6;--b:#98AAAA;--r:3/2" data-r="halftone"><i></i><span>Balcony rail, a mug, and a white valley below</span></div></div></li>
+      <li class="step" data-t="06:45"><span class="tm mono">06:45</span><div><h3>Lake walk with the dogs</h3><p>Myrtille and Gaspard lead the 3.1 km loop. <mark class="hl">Boots are by the door if you didn't pack any.</mark></p></div></li>
+      <li class="step" data-t="07:00"><span class="tm mono">07:00</span><div><h3>Milking and the morning feed</h3><p><strong>Cows first, then the sheep.</strong> The milk goes straight to Odile's kitchen.</p></div></li>
+      <li class="step" data-t="08:00"><span class="tm mono">08:00</span><div><h3>Breakfast at the long table</h3><p>Bread from the village, <strong>our own tomme and butter</strong>, eggs from the hen run.</p></div></li>
+      <li class="step" data-t="10:00"><span class="tm mono">10:00</span><div><h3>Up to the alpage</h3><p>A 40-minute walk to the summer pasture, where the <strong>cheese is made in a copper cauldron</strong> over a wood fire.</p></div></li>
+      <li class="step" data-t="13:00"><span class="tm mono">13:00</span><div><h3>Lunch, then nothing much</h3><p>Croûte au fromage and salad from the garden. <mark class="hl">Then a nap, a kayak or a book on the jetty.</mark></p></div></li>
+      <li class="step" data-t="17:00"><span class="tm mono">17:00</span><div><h3>Evening feed</h3><p>Children take the carrots round the small-animal house. <mark class="hl">The light goes gold on the peaks.</mark></p></div></li>
+      <li class="step" data-t="19:00" data-night><span class="tm mono">19:00</span><div><h3>Fire pit and diots</h3><p>Savoie sausages and potatoes in the coals, <strong>a bottle of Mondeuse</strong> if you want one, blankets on every bench.</p><div class="ph" data-img="14-fire-pit-night" style="--a:#3A3434;--b:#C06E36;--r:3/2" data-r="circle"><i></i><span>Benches round the stone fire pit, embers, string lights, peaks in blue dusk</span></div></div></li>
+      <li class="step" data-t="22:00" data-night><span class="tm mono">22:00</span><div><h3>Quiet hours</h3><p>The stove ticks, a cowbell somewhere up the slope, and <mark class="hl">nothing else until morning</mark>.</p></div></li>
     </ol>
   </div>
 </section>
@@ -296,10 +300,10 @@
         <div class="sp" data-season="s4-snow" data-alt="The lake valley under deep snow, chalet chimneys smoking"></div>
       </div>
       <div class="sea-cards">
-        <article class="sea-card on" id="sea0" role="tabpanel" aria-labelledby="st0"><div class="ph" data-img="19-season-bloom" style="--a:#DCE6CF;--b:#6E8D4C;--r:3/2"><i></i><span>Meadow of white narcissus and purple orchids below the peaks</span></div><span class="mono">May-Jun</span><h3>Alpine bloom</h3><p>The meadows go white with narcissus, then purple with orchids and gentians. The cows go up to the high pasture in early June.</p></article>
-        <article class="sea-card" id="sea1" role="tabpanel" aria-labelledby="st1"><div class="ph" data-img="20-season-hay" style="--a:#E8DCA8;--b:#6C7F3C;--r:3/2"><i></i><span>Hay drying in rows on the lower meadow, lake beyond</span></div><span class="mono">Jul-Aug</span><h3>Hay harvest</h3><p>Long days, the lake warm enough to swim at 19-21°C, hay cut and stacked on the lower meadow, cheese made daily at the alpage.</p></article>
-        <article class="sea-card" id="sea2" role="tabpanel" aria-labelledby="st2"><div class="ph" data-img="21-season-mist-larches" style="--a:#E2E2DA;--b:#B38A3C;--r:3/2"><i></i><span>Gold larches above a lake full of morning cloud</span></div><span class="mono">Sep-Nov</span><h3>Mist and gold larches</h3><p>Cloud fills the lake most mornings and clears by ten. The larches turn gold in late October; the cows come down in September wearing flowers.</p></article>
-        <article class="sea-card" id="sea3" role="tabpanel" aria-labelledby="st3"><div class="ph" data-img="22-season-snow" style="--a:#EEF2F4;--b:#8EA2AE;--r:3/2"><i></i><span>Snow-covered chalets with smoking chimneys, frozen lake edge</span></div><span class="mono">Dec-Mar</span><h3>Snow</h3><p>Snowshoe from your door, cross-country trails 4 km away, fondue in the barn on Fridays. The road is cleared by 8:00.</p></article>
+        <article class="sea-card on" id="sea0" role="tabpanel" aria-labelledby="st0"><div class="ph" data-img="19-season-bloom" style="--a:#DCE6CF;--b:#6E8D4C;--r:3/2"><i></i><span>Meadow of white narcissus and purple orchids below the peaks</span></div><span class="mono">May-Jun</span><h3>Alpine bloom</h3><p>The meadows go white with narcissus, then purple with orchids and gentians. <strong>The cows go up to the high pasture in early June</strong>.</p></article>
+        <article class="sea-card" id="sea1" role="tabpanel" aria-labelledby="st1"><div class="ph" data-img="20-season-hay" style="--a:#E8DCA8;--b:#6C7F3C;--r:3/2"><i></i><span>Hay drying in rows on the lower meadow, lake beyond</span></div><span class="mono">Jul-Aug</span><h3>Hay harvest</h3><p>Long days, the <strong>lake warm enough to swim at 19-21°C</strong>, hay cut and stacked on the lower meadow, cheese made daily at the alpage.</p></article>
+        <article class="sea-card" id="sea2" role="tabpanel" aria-labelledby="st2"><div class="ph" data-img="21-season-mist-larches" style="--a:#E2E2DA;--b:#B38A3C;--r:3/2"><i></i><span>Gold larches above a lake full of morning cloud</span></div><span class="mono">Sep-Nov</span><h3>Mist and gold larches</h3><p>Cloud fills the lake most mornings and clears by ten. <strong>The larches turn gold in late October</strong>; the cows come down in September wearing flowers.</p></article>
+        <article class="sea-card" id="sea3" role="tabpanel" aria-labelledby="st3"><div class="ph" data-img="22-season-snow" style="--a:#EEF2F4;--b:#8EA2AE;--r:3/2"><i></i><span>Snow-covered chalets with smoking chimneys, frozen lake edge</span></div><span class="mono">Dec-Mar</span><h3>Snow</h3><p>Snowshoe from your door, cross-country trails 4 km away, fondue in the barn on Fridays. <mark class="hl">The road is cleared by 8:00</mark>.</p></article>
       </div>
     </div>
   </div>
@@ -334,7 +338,7 @@
   </div>
   <div class="act-panel" id="actPanel" role="dialog" aria-modal="true" aria-labelledby="apTitle" hidden>
     <div class="ap-media" id="apMedia"></div>
-    <div class="ap-body">
+    <div class="ap-body" data-scroll-ok>
       <button class="ap-close" id="apClose" type="button" data-cursor="Close"><span>Close</span></button>
       <h3 id="apTitle"></h3>
       <div class="ap-more" id="apMore"></div>
@@ -349,15 +353,15 @@
     <p class="lead">Cards and pens are by the reception door. On a computer you can drag the notes around.</p>
   </div>
   <div class="board" id="board" data-cursor="Drag">
-    <figure class="note" style="--rot:-3deg;--paper:#F3E7B3"><blockquote>Our daughter now asks to brush every sheep she sees. We blame Flocon.</blockquote><figcaption>Camille, Lyon</figcaption></figure>
-    <figure class="note" style="--rot:2.5deg;--paper:#F7F4EC"><blockquote>Woke at six, the valley was white, and by nine it was gone. Best breakfast view I've had.</blockquote><figcaption>Daniel, Melbourne</figcaption></figure>
+    <figure class="note" style="--rot:-3deg;--paper:#F3E7B3"><blockquote>Our daughter now asks to brush every sheep she sees. <mark class="hl">We blame Flocon.</mark></blockquote><figcaption>Camille, Lyon</figcaption></figure>
+    <figure class="note" style="--rot:2.5deg;--paper:#F7F4EC"><blockquote>Woke at six, the valley was white, and by nine it was gone. <mark class="hl">Best breakfast view I've had.</mark></blockquote><figcaption>Daniel, Melbourne</figcaption></figure>
     <figure class="polaroid" style="--rot:4deg"><div class="ph" data-img="30-polaroid-children-sheep" style="--a:#E4E2D2;--b:#7E8A5A;--r:1/1"><i></i><span>Two children from behind, feeding sheep over the fence</span></div><figcaption>The Okafor kids, August</figcaption></figure>
-    <figure class="note" style="--rot:-1.5deg;--paper:#D9E9D4"><blockquote>The dogs walked us round the lake every morning and refused tips.</blockquote><figcaption>Thomas and Inès, Paris</figcaption></figure>
-    <figure class="note" style="--rot:3deg;--paper:#F2D8DE"><blockquote>Eight of us, one long table, three nights. Nobody looked at a phone after the first dinner.</blockquote><figcaption>The Okafor family, London</figcaption></figure>
-    <figure class="note" style="--rot:-4deg;--paper:#D8E4EC"><blockquote>Fell asleep in the Mazot to rain on the shingles. I'd book that sound again.</blockquote><figcaption>Sophie, Brussels</figcaption></figure>
+    <figure class="note" style="--rot:-1.5deg;--paper:#D9E9D4"><blockquote>The dogs walked us round the lake every morning and <strong>refused tips</strong>.</blockquote><figcaption>Thomas and Inès, Paris</figcaption></figure>
+    <figure class="note" style="--rot:3deg;--paper:#F2D8DE"><blockquote>Eight of us, one long table, three nights. <mark class="hl">Nobody looked at a phone after the first dinner.</mark></blockquote><figcaption>The Okafor family, London</figcaption></figure>
+    <figure class="note" style="--rot:-4deg;--paper:#D8E4EC"><blockquote>Fell asleep in the Mazot to rain on the shingles. <mark class="hl">I'd book that sound again.</mark></blockquote><figcaption>Sophie, Brussels</figcaption></figure>
     <figure class="polaroid" style="--rot:-3deg"><div class="ph" data-img="31-polaroid-dog-jetty" style="--a:#CFE0DE;--b:#5E7F80;--r:1/1"><i></i><span>Farm dog sitting at the end of the larch jetty, lake and peaks</span></div><figcaption>Gaspard, waiting</figcaption></figure>
-    <figure class="note" style="--rot:1.5deg;--paper:#F3E7B3"><blockquote>Reblochon slept on my feet three nights running. I did not invite him. Ten out of ten.</blockquote><figcaption>Lukas, Munich</figcaption></figure>
-    <figure class="note" style="--rot:-2deg;--paper:#F7F4EC"><blockquote>Thank you Margaux for teaching a 71-year-old to milk a cow.</blockquote><figcaption>Jeanne, Annecy</figcaption></figure>
+    <figure class="note" style="--rot:1.5deg;--paper:#F3E7B3"><blockquote>Reblochon slept on my feet three nights running. I did not invite him. <mark class="hl">Ten out of ten.</mark></blockquote><figcaption>Lukas, Munich</figcaption></figure>
+    <figure class="note" style="--rot:-2deg;--paper:#F7F4EC"><blockquote>Thank you Margaux for <strong>teaching a 71-year-old to milk a cow</strong>.</blockquote><figcaption>Jeanne, Annecy</figcaption></figure>
   </div>
 </section>
 
@@ -428,14 +432,14 @@
     </div>
     <div class="faq-main">
       <div class="qa" id="qa">
-        <details><summary>Can I bring my dog?</summary><div><p>Yes, in Les Granges only, one dog per cabin, €12 a night. Keep them on a lead near the flock; Myrtille and Gaspard will check them over.</p></div></details>
-        <details><summary>Are children welcome?</summary><div><p>Very. The Hayloft and Chalet d'Alpage have bunks, cots are free and under-4s stay free. Children stay with an adult around the animals.</p></div></details>
+        <details><summary>Can I bring my dog?</summary><div><p><strong>Yes, in Les Granges only</strong>, one dog per cabin, €12 a night. Keep them on a lead near the flock; Myrtille and Gaspard will check them over.</p></div></details>
+        <details><summary>Are children welcome?</summary><div><p>Very. The Hayloft and Chalet d'Alpage have bunks, cots are free and under-4s stay free. <mark class="hl">Children stay with an adult around the animals.</mark></p></div></details>
         <details><summary>When are quiet hours?</summary><div><p>22:00-7:00. No music outside. Every cabin has a battery lamp for the walk back from the fire pit.</p></div></details>
-        <details><summary>Is there wifi and phone signal?</summary><div><p>Wifi in reception and the kitchen. Phone signal works on most of the land; the Boathouse gets one bar.</p></div></details>
+        <details><summary>Is there wifi and phone signal?</summary><div><p>Wifi in reception and the kitchen. Phone signal works on most of the land; <mark class="hl">the Boathouse gets one bar</mark>.</p></div></details>
         <details><summary>How cold does it get?</summary><div><p>Nights drop to -8°C in January and about 8°C in July. Every cabin has a wood stove and thick duvets.</p></div></details>
-        <details><summary>Do I need snow chains in winter?</summary><div><p>Winter tyres or chains are required on mountain roads Nov-Mar. The road is cleared by 8:00, and we can collect you from Saint-Aubert if you'd rather not drive the last stretch.</p></div></details>
-        <details><summary>Can you cook for allergies or vegetarians?</summary><div><p>Yes. Tell us in your booking note and Odile will cook to suit.</p></div></details>
-        <details><summary>What if I need to cancel?</summary><div><p>Free up to 7 days before arrival. Within 7 days we keep the first night. If snow closes the road, we move your dates at no charge.</p></div></details>
+        <details><summary>Do I need snow chains in winter?</summary><div><p><strong>Winter tyres or chains are required</strong> on mountain roads Nov-Mar. <mark class="hl">The road is cleared by 8:00</mark>, and we can collect you from Saint-Aubert if you'd rather not drive the last stretch.</p></div></details>
+        <details><summary>Can you cook for allergies or vegetarians?</summary><div><p>Yes. Tell us in your booking note and <strong>Odile will cook to suit</strong>.</p></div></details>
+        <details><summary>What if I need to cancel?</summary><div><p><strong>Free up to 7 days before arrival.</strong> Within 7 days we keep the first night. If snow closes the road, <mark class="hl">we move your dates at no charge</mark>.</p></div></details>
       </div>
       <div class="pack" id="pack">
         <h3>What to pack</h3>
@@ -454,6 +458,8 @@
     </div>
   </div>
 </section>
+
+<div class="mq" data-mq="Snow in winter|#22|Gold larches|#21|Alpine bloom|#19|Stars at night|#26|Kayak at dawn|#23|See you in the valley|#02" data-dir="1" data-dur="70" aria-hidden="true"></div>
 
 <section class="book band wrap" id="book" aria-labelledby="book-h">
   <div class="book-grid">

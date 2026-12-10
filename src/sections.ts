@@ -1,6 +1,6 @@
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { $, $$, reduced, fine, compact, state, euro, scrollToEl, fontsReady } from './env';
+import { $, $$, reduced, fine, compact, state, euro, scrollToEl, fontsReady, lockScroll } from './env';
 import { SEASON_PAL, MAP_PINS, MIST, TRAVEL } from './data';
 import { buildScene, applyPal } from './scene';
 import { petals } from './fx';
@@ -320,7 +320,7 @@ function activities() {
     current = card.querySelector('h3')!.textContent || '';
     title.textContent = current;
     more.innerHTML = card.querySelector('.act-more')!.innerHTML;
-    panel.hidden = false; state.lenis?.stop(); document.documentElement.style.overflow = 'hidden';
+    panel.hidden = false; lockScroll(true);
     close.focus({ preventScroll: true });
     if (!motion) return;
     busy = true;
@@ -341,7 +341,7 @@ function activities() {
     const done = () => {
       panel.hidden = true; gsap.set(panel, { clearProps: 'backgroundColor' });
       if (cardPh) gsap.set(cardPh, { clearProps: 'visibility' });
-      state.lenis?.start(); document.documentElement.style.overflow = ''; opener?.focus({ preventScroll: true }); busy = false; closing = false;
+      lockScroll(false); opener?.focus({ preventScroll: true }); busy = false; closing = false;
     };
     if (!motion || !cardPh) { done(); return; }
     busy = true; closing = true;
