@@ -73,8 +73,21 @@ const CLIPS: Record<string, string> = {
 };
 function pictureReveals() {
   $$('[data-r]').forEach(p => {
-    const kind = p.dataset.r!;
+    let kind = p.dataset.r!;
     const inner = p.querySelector('i');
+    if (kind === 'halftone') {
+      // dots grow until they merge into the picture (lo-fi print); phones get a plain wipe
+      if (compact) kind = 'clipUp';
+      else {
+        const o = { v: -1 };
+        p.classList.add('ht'); p.style.setProperty('--ht', '-1');
+        const th = gsap.to(o, { v: 8, duration: 1.7, ease: 'power2.inOut', paused: true,
+          onUpdate: () => p.style.setProperty('--ht', o.v.toFixed(2)),
+          onComplete: () => { p.classList.remove('ht'); p.style.removeProperty('--ht'); } });
+        whenSeen(p, .9, () => th.play());
+        return;
+      }
+    }
     if (kind === 'up') { enter(p, { y: 60, opacity: 0, duration: 1.2, ease: 'expo.out' }, p, .9); return; }
     if (kind === 'curtain') {
       const cur = document.createElement('b');

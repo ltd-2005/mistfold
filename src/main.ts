@@ -8,6 +8,7 @@ import { runIntro } from './intro';
 import { setupSections } from './sections';
 import { setupCursor, setupMagnetic, setupLight, setupTilt } from './fx';
 import { setupPhotos } from './photos';
+import { setupKinetic } from './kinetic';
 
 gsap.registerPlugin(ScrollTrigger);
 gsap.config({ force3D: true });
@@ -84,6 +85,7 @@ setupMagnetic();
 setupLight();
 setupTilt();
 setupPhotos();
+setupKinetic();
 runIntro(() => heroIn());
 
 addEventListener('load', () => ScrollTrigger.refresh());
