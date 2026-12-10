@@ -1,7 +1,7 @@
 // Welcome: a chalet window draws itself, the shutters swing open on the dawn view,
 // then the camera pushes through the pane and the wall flies past the edges of the screen.
 import gsap from 'gsap';
-import { $, $$, reduced, fontsReady, state } from './env';
+import { $, $$, reduced, fontsReady, lockScroll } from './env';
 
 export function runIntro(onReveal: () => void) {
   const intro = $('#intro');
@@ -9,8 +9,7 @@ export function runIntro(onReveal: () => void) {
   try { seen = sessionStorage.getItem('mf-intro') === '1'; } catch { /* storage blocked */ }
   if (reduced || seen || !intro) { intro?.classList.add('gone'); onReveal(); return; }
   try { sessionStorage.setItem('mf-intro', '1'); } catch { /* ignore */ }
-  state.lenis?.stop();
-  document.documentElement.style.overflow = 'hidden';
+  lockScroll(true);
   document.documentElement.classList.add('intro-on');
 
   const paths = $$<SVGPathElement>('.intro-frame .d', intro);
@@ -44,7 +43,6 @@ export function runIntro(onReveal: () => void) {
   function finish() {
     reveal();
     intro.classList.add('gone');
-    document.documentElement.style.overflow = '';
-    state.lenis?.start();
+    lockScroll(false);
   }
 }

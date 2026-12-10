@@ -2,7 +2,7 @@ import './styles.css';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
-import { $, $$, reduced, lowPower, coarse, state, scrollToEl, fontsReady } from './env';
+import { $, $$, reduced, lowPower, coarse, state, scrollToEl, fontsReady, lockScroll } from './env';
 import { setupHero, heroIn } from './hero';
 import { runIntro } from './intro';
 import { setupSections } from './sections';
@@ -48,8 +48,8 @@ ScrollTrigger.create({
   const btn = $('#menuBtn'), menu = $('#menu');
   const set = (on: boolean) => {
     btn.setAttribute('aria-expanded', String(on)); menu.classList.toggle('on', on); head.classList.toggle('menu-open', on);
-    (menu as any).inert = !on; document.documentElement.style.overflow = on ? 'hidden' : '';
-    if (on) { head.classList.remove('hide'); state.lenis?.stop(); } else state.lenis?.start();
+    (menu as any).inert = !on; lockScroll(on);
+    if (on) head.classList.remove('hide');
   };
   btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
   menu.addEventListener('click', e => { if ((e.target as HTMLElement).closest('a')) set(false); }, true); // runs before the glide, so scrolling is unlocked

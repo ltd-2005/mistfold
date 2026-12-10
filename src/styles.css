@@ -27,7 +27,8 @@
   --shadow:0 18px 50px -20px rgba(0,0,0,.7);color-scheme:dark}
 
 *,*::before,*::after{box-sizing:border-box;min-width:0}
-html{-webkit-text-size-adjust:100%;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;overflow-x:clip;overflow-y:scroll;scrollbar-gutter:stable;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--accent) 70%,var(--ink)) var(--bg2)}
+.ap-body,.menu{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--accent) 70%,var(--ink)) transparent}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.62 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -595,3 +596,30 @@ form.bk{background:var(--bg2);border-radius:8px;padding:clamp(22px,3vw,40px);dis
 /* kinetic headings */
 .kw{display:inline-block;white-space:nowrap}
 .kc{display:inline-block;transform-origin:50% 100%;will-change:transform}
+
+/* emphasis inside paragraphs and quotes: bold for the key words, accent colour for the key sentence */
+p strong,dd strong,blockquote strong,.qa strong{font-weight:650;color:var(--ink)}
+.hl{background:none;color:var(--accent);font-weight:600;transition:color .4s var(--quiet)}
+.note .hl,.polaroid .hl{color:#8A2742}
+.note strong{color:#2A1F12}
+
+/* ---- marquees ---- */
+.mq{overflow:hidden;padding:clamp(20px,3.2vw,44px) 0;border-block:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq-track{display:flex;align-items:center;width:max-content;animation:mq var(--dur,60s) linear infinite;will-change:transform}
+.mq[data-dir="-1"] .mq-track{animation-direction:reverse}
+.mq.off .mq-track{animation-play-state:paused}
+@keyframes mq{to{transform:translate3d(-50%,0,0)}}
+.mw{display:inline-grid;flex:none;margin-right:.35em;font:400 clamp(44px,7vw,110px)/1.05 "Anybody",sans-serif;font-variation-settings:"wdth" 96;letter-spacing:-.04em;white-space:nowrap;color:var(--ink);cursor:default;transition:font-weight .45s var(--settle),color .35s var(--quiet),-webkit-text-stroke-color .35s}
+.mw::after{content:attr(data-t);font-weight:800;height:0;overflow:hidden;visibility:hidden} /* reserves the heavy width, so hovering never moves a neighbour */
+.mw.o{color:transparent;-webkit-text-stroke:1.5px var(--ink)}
+.pill{flex:none;width:clamp(96px,11vw,170px);aspect-ratio:16/7;margin-right:.5em;border-radius:99px;overflow:hidden;background:var(--bg3);transition:transform .6s var(--settle),filter .5s}
+.pill img{display:block;width:100%;height:100%;object-fit:cover}
+@media(hover:hover) and (pointer:fine){
+  .mq:hover .mq-track{animation-play-state:paused}
+  .mw:hover{font-weight:800;color:var(--accent);-webkit-text-stroke-color:var(--accent)}
+  .mw:nth-of-type(3n+2):hover{color:var(--blk);-webkit-text-stroke-color:var(--blk)}
+  .mw:nth-of-type(3n):hover{color:var(--larch);-webkit-text-stroke-color:var(--larch)}
+  .mw.o:hover{color:transparent}
+  .pill:hover{transform:scale(1.07) rotate(-2.5deg)}
+}
+@media(prefers-reduced-motion:reduce){.mq-track{animation:none}}
