@@ -38,6 +38,7 @@ async function photo(key: string, sizes: string, ext = 'jpg', priority: 'high' |
 
 // the width a slot is drawn at, for picking the right file (photos sit 12% oversized in their frames)
 function slotSizes(el: HTMLElement) {
+  if (el.closest('.pan')) return '(max-width: 900px) 100vw, 50vw'; // a panel photo is shown at its open width as well, so ask for that size up front
   if (el.closest('.act')) return '(max-width: 700px) 100vw, 50vw'; // also shown large in the open panel
   const w = el.getBoundingClientRect().width;
   return w > 0 ? `${Math.ceil(w * 1.12)}px` : '50vw';
