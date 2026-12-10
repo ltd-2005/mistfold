@@ -583,10 +583,10 @@ form.bk{background:var(--bg2);border-radius:8px;padding:clamp(22px,3vw,40px);dis
   .act-open:hover{box-shadow:none}
 }
 /* farm panels: promoted to their own layers ahead of the first hover (set from sections.ts while they are near the viewport) */
-.acc.warm .pan{will-change:flex-grow}
-.acc.warm .pan .ph>img,.acc.warm .pan .ph>i{will-change:transform}
-.acc.warm .pan-body{will-change:grid-template-rows,opacity}
-.acc.warm .pan-in h3{will-change:font-variation-settings}
+.acc .pan{contain:layout paint}
+.acc.warm .pan .ph>img,.acc.warm .pan .ph>i{will-change:transform,filter}
+.acc.warm .pan-body{will-change:opacity}
+.acc.warm .pan-in{will-change:transform}
 
 /* ---- halftone / dither accents (specific elements only, never a page overlay) ---- */
 .ph.ht{--ht:-1;-webkit-mask-image:radial-gradient(circle,#000 calc(var(--ht)*1px),transparent calc(var(--ht)*1px + .7px)),radial-gradient(circle,#000 calc(var(--ht)*1px),transparent calc(var(--ht)*1px + .7px));mask-image:radial-gradient(circle,#000 calc(var(--ht)*1px),transparent calc(var(--ht)*1px + .7px)),radial-gradient(circle,#000 calc(var(--ht)*1px),transparent calc(var(--ht)*1px + .7px));-webkit-mask-size:10px 10px;mask-size:10px 10px;-webkit-mask-position:0 0,5px 5px;mask-position:0 0,5px 5px}
