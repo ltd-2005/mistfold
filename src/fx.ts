@@ -6,8 +6,8 @@ export function setupCursor() {
   if (!fine || reduced) return;
   document.documentElement.classList.add('has-cur');
   const c = $('#cur'), lab = $('#curL');
-  const xTo = gsap.quickTo(c, 'x', { duration: .35, ease: 'power3' });
-  const yTo = gsap.quickTo(c, 'y', { duration: .35, ease: 'power3' });
+  const xTo = gsap.quickTo(c, 'x', { duration: .175, ease: 'power3' });
+  const yTo = gsap.quickTo(c, 'y', { duration: .175, ease: 'power3' });
   addEventListener('pointermove', e => { xTo(e.clientX); yTo(e.clientY); }, { passive: true });
   document.addEventListener('pointerover', e => {
     const t = e.target as HTMLElement;
