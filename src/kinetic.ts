@@ -115,7 +115,7 @@ function marquees() {
         const im = new Image(); im.src = `img/pill/${t.slice(1)}.webp`; im.alt = ''; im.width = 160; im.height = 70; im.loading = 'lazy'; im.decoding = 'async';
         p.append(im); set.append(p);
       } else {
-        const w = document.createElement('span'); w.className = 'mw' + (i % 4 === 0 ? ' o' : ''); w.dataset.t = t; w.textContent = t; set.append(w);
+        const w = document.createElement('span'); w.className = 'mw'; w.dataset.t = t; w.textContent = t; set.append(w);
       }
     });
     const track = document.createElement('div'); track.className = 'mq-track';
@@ -128,6 +128,9 @@ function marquees() {
     for (let r = 0; r < reps; r++) half.append(set.cloneNode(true));
     track.replaceChildren(half.cloneNode(true), half);
     mq.style.setProperty('--dur', Math.max(30, Math.round(+(mq.dataset.dur || 60) * reps * one / 1400)) + 's');
+    // loop distance in px (not %), so a hovered word growing and pushing its neighbours never shifts the track
+    const setShift = () => mq.style.setProperty('--shift', `-${track.scrollWidth / 2}px`);
+    setShift(); document.fonts?.ready.then(setShift); addEventListener('resize', setShift, { passive: true });
     if (!reduced) new IntersectionObserver(([e]) => mq.classList.toggle('off', !e.isIntersecting), { rootMargin: '50px' }).observe(mq);
   });
 }
