@@ -2,7 +2,7 @@
    READ    one-page landing for city families and couples planning a farm stay; calm, fresh, playful near the animals
    DIALS   variance 8, motion 9, density 3
    COLOUR  mist #EDF1EC ground, pine #1D3328 ink, meadow #A7C383 band, alpenrose #B23F5C accent (under 5% of any screen)
-   TYPE    Anybody (width axis, used wide and condensed) + Hanken Grotesk + JetBrains Mono for figures + Kalam for handwriting
+   TYPE    Anybody (width axis, used wide and condensed) + Hanken Grotesk + JetBrains Mono for figures
    CORNERS pills for buttons and chips; 8px for cards, panels and inputs; 4px for photos
    SIGNATURE the shutters open onto a balcony view that moves from dawn to night under your pointer */
 
@@ -344,24 +344,6 @@ html:not(.js) .intro{display:none}
 @media(max-width:900px){.do-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.act.a1,.act.a2,.act.a3,.act.a5{grid-column:auto;margin-top:0}.act.a4{grid-column:1/-1;margin-top:0}.act-panel{grid-template-columns:1fr;grid-template-rows:38svh 1fr}.ap-body{padding-top:28px}.ap-close{position:fixed;top:16px;right:16px;z-index:2}}
 @media(max-width:520px){.do-grid{grid-template-columns:1fr}.ap-more dl{grid-template-columns:1fr}}
 
-/* guestbook */
-.guest{background:linear-gradient(180deg,var(--bg),var(--bg2))}
-.gb-head{max-width:900px;margin-bottom:clamp(36px,4vw,56px)}
-.board{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);padding:clamp(24px,3vw,48px);border-radius:8px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.035) 0 1px,transparent 1px 7px),linear-gradient(180deg,#B89668,#A9875C);box-shadow:inset 0 2px 12px rgba(60,40,20,.35)}
-:root[data-theme="dark"] .board{background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 1px,transparent 1px 7px),linear-gradient(180deg,#5E4A33,#4F3D2A)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .board{background:repeating-linear-gradient(90deg,rgba(0,0,0,.08) 0 1px,transparent 1px 7px),linear-gradient(180deg,#5E4A33,#4F3D2A)}}
-.note,.polaroid{position:relative;rotate:var(--rot);touch-action:pan-y;transition:rotate .6s var(--settle),box-shadow .5s,scale .5s var(--settle);box-shadow:0 10px 22px -12px rgba(40,25,10,.6);user-select:none}
-.note{background:var(--paper);color:#2A2A22;padding:26px 20px 18px;border-radius:2px;min-height:170px;display:flex;flex-direction:column;justify-content:space-between}
-.note::before,.polaroid::before{content:"";position:absolute;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#E58AA2,#9A2D4A 70%);box-shadow:0 2px 3px rgba(0,0,0,.35);z-index:2}
-.note blockquote{margin:0;font-family:"Kalam",cursive;font-weight:300;font-size:clamp(17px,1.3vw,20px);line-height:1.38}
-.note figcaption{font-family:"Kalam",cursive;font-size:15.5px;color:#6B5A48;margin-top:14px}
-.polaroid{background:#F7F5EF;padding:10px 10px 14px;border-radius:2px}
-.polaroid figcaption{font-family:"Kalam",cursive;font-size:16px;color:#3C3A30;margin-top:8px;text-align:center}
-.note:hover,.polaroid:hover{rotate:0deg;scale:1.04;z-index:5;box-shadow:0 22px 40px -16px rgba(40,25,10,.6)}
-.note.lift,.polaroid.lift{scale:1.07;z-index:20;box-shadow:0 30px 50px -18px rgba(40,25,10,.7);cursor:grabbing}
-@media(max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:480px){.board{grid-template-columns:1fr;padding:22px}}
-
 /* visit */
 .trav-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,5vw,80px);align-items:center;margin:clamp(40px,5vw,64px) 0 clamp(64px,8vw,120px)}
 .trav h3{max-width:24ch;margin-bottom:28px}
@@ -559,12 +541,6 @@ form.bk{background:var(--bg2);border-radius:8px;padding:clamp(22px,3vw,40px);dis
   .act,.act.a1,.act.a2,.act.a3,.act.a4,.act.a5{flex:0 0 78%;grid-column:auto;margin-top:0;scroll-snap-align:start}
   .act .ph{aspect-ratio:4/5!important}
   .act-open{height:100%}
-  /* guestbook: the cork board becomes a swipeable row too */
-  .board{display:flex;align-items:stretch;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:30px 20px 26px;scroll-padding-inline:20px}
-  .board::-webkit-scrollbar{display:none}
-  .note,.polaroid{flex:0 0 74%;scroll-snap-align:start;touch-action:auto;min-height:0}
-  .note{min-height:210px}
-  .polaroid{align-self:center}
   /* tap targets */
   .pack label{padding:11px 0;min-height:44px;align-items:center}
   .qa summary{min-height:56px;padding:16px 0}
@@ -575,11 +551,10 @@ form.bk{background:var(--bg2);border-radius:8px;padding:clamp(22px,3vw,40px);dis
   .btn{padding-inline:18px}
   .hero-copy h1{font-size:clamp(38px,12.4vw,46px)}
 }
-/* a tap leaves :hover stuck on touch screens: no lifted notes, zoomed photos or glints */
+/* a tap leaves :hover stuck on touch screens: no zoomed photos or glints */
 @media(hover:none){
   .glint,.spot,[data-light]::after{display:none}
   .cot-media:hover .ph>i,.cot-media:hover .ph>img,.act-open:hover .ph>i,.kit-row figure:hover .ph>i,.kit-hero:hover .ph>i{transform:none;filter:none}
-  .note:hover,.polaroid:hover{rotate:var(--rot);scale:1;box-shadow:0 10px 22px -12px rgba(40,25,10,.6)}
   .act-open:hover{box-shadow:none}
 }
 /* farm panels: promoted to their own layers ahead of the first hover (set from sections.ts while they are near the viewport) */
@@ -600,8 +575,6 @@ form.bk{background:var(--bg2);border-radius:8px;padding:clamp(22px,3vw,40px);dis
 /* emphasis inside paragraphs and quotes: bold for the key words, accent colour for the key sentence */
 p strong,dd strong,blockquote strong,.qa strong{font-weight:650;color:var(--ink)}
 .hl{background:none;color:var(--accent);font-weight:600;transition:color .4s var(--quiet)}
-.note .hl,.polaroid .hl{color:#8A2742}
-.note strong{color:#2A1F12}
 
 /* ---- marquees ---- */
 .mq{overflow:hidden;padding:clamp(20px,3.2vw,44px) 0;border-block:1px solid var(--line);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}

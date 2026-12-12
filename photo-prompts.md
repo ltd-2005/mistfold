@@ -53,8 +53,6 @@ Every prompt below is self-contained: paste one into any image generator and it 
 | `27-road-hairpins.jpg` | 4:5 | 2400 x 3000 | Getting here, by road |
 | `28-pickup-land-rover.jpg` | 3:2 | 3000 x 2000 | Getting here, pickup from the station |
 | `29-faq-boots-porch.jpg` | 4:5 | 2400 x 3000 | FAQ and house rules section |
-| `30-polaroid-children-sheep.jpg` | 1:1 | 2400 x 2400 | Guestbook wall, pinned instant photo |
-| `31-polaroid-dog-jetty.jpg` | 1:1 | 2400 x 2400 | Guestbook wall, pinned instant photo |
 | `32-og-share.jpg` | 1.91:1 | 2400 x 1256 | Not shown on the page. Used when the link is shared on social media and in messages |
 
 ---
@@ -352,28 +350,6 @@ Generate at: 4:5, export 2400 x 3000 px.
 
 ```text
 Photograph taken at a fictional alpine farmstay called Mistfold at about 1,180 metres above a small turquoise lake in the Massif des Bauges, Savoie, French Alps. Buildings are traditional Savoyard: dark weathered larch boards, wide low gable roofs with wooden shingles, stone bases, small balconies with carved rails. The surrounding peaks are grey limestone with patches of snow, the slopes dark spruce with lighter larch. A row of muddy rubber boots and hiking boots in different sizes lined up on a larch porch, a wicker basket of folded umbrellas, wool socks on a peg. Camera: 35 mm lens at knee height along the row. Light: soft grey daylight after rain. No people in the frame. Style: natural documentary photography in the look of a good travel magazine, true-to-life colour with a slightly cool, misty mountain palette (sage greens, slate, larch brown, soft white), gentle contrast, real film-like grain, believable as a real photograph, no AI teal-and-orange grading, no glossy hyper-detail. Output: 4:5 aspect ratio, 2400 x 3000 pixels or larger, highest quality.
-Avoid: text, letters, signage, logos, brand names, watermarks, borders, CGI or 3D render look, oversaturation, HDR halos, heavy vignetting, lens flare, tilted horizon, warped buildings, extra limbs or fingers, distorted animals, AI artefacts.
-```
-
-### 30. 30-polaroid-children-sheep
-Caption on the site: "Two children from behind, feeding sheep over the fence"  
-Used on: Guestbook wall, pinned instant photo.  
-Generate at: 1:1, export 2400 x 2400 px.  
-Same place as: 07. Use it as the style reference.
-
-```text
-Photograph taken at a fictional alpine farmstay called Mistfold at about 1,180 metres above a small turquoise lake in the Massif des Bauges, Savoie, French Alps. Buildings are traditional Savoyard: dark weathered larch boards, wide low gable roofs with wooden shingles, stone bases, small balconies with carved rails. The surrounding peaks are grey limestone with patches of snow, the slopes dark spruce with lighter larch. Two young children seen from behind, in rain jackets and boots, holding out hay over a wooden fence to three white sheep. Camera: 35 mm lens at child height, square. Make it look like an instant film photo: slightly soft, faded colours, gentle light leak at one edge. Light: overcast. Any people are candid and natural, seen from behind, from the side with the face turned away, or as hands only; no faces toward the camera, no posing. Style: natural documentary photography in the look of a good travel magazine, true-to-life colour with a slightly cool, misty mountain palette (sage greens, slate, larch brown, soft white), gentle contrast, real film-like grain, believable as a real photograph, no AI teal-and-orange grading, no glossy hyper-detail. Output: 1:1 aspect ratio, 2400 x 2400 pixels or larger, highest quality.
-Avoid: text, letters, signage, logos, brand names, watermarks, borders, CGI or 3D render look, oversaturation, HDR halos, heavy vignetting, lens flare, tilted horizon, warped buildings, extra limbs or fingers, distorted animals, AI artefacts.
-```
-
-### 31. 31-polaroid-dog-jetty
-Caption on the site: "Farm dog sitting at the end of the larch jetty, lake and peaks"  
-Used on: Guestbook wall, pinned instant photo.  
-Generate at: 1:1, export 2400 x 2400 px.  
-Same place as: 01, 09. Use it as the style reference.
-
-```text
-Photograph taken at a fictional alpine farmstay called Mistfold at about 1,180 metres above a small turquoise lake in the Massif des Bauges, Savoie, French Alps. Buildings are traditional Savoyard: dark weathered larch boards, wide low gable roofs with wooden shingles, stone bases, small balconies with carved rails. The surrounding peaks are grey limestone with patches of snow, the slopes dark spruce with lighter larch. The black-and-white border collie sitting at the end of the larch jetty looking out over the lake toward the peaks. Camera: 35 mm lens from behind the dog, square. Make it look like an instant film photo: slightly soft, faded colours. Light: late afternoon. No people in the frame. Style: natural documentary photography in the look of a good travel magazine, true-to-life colour with a slightly cool, misty mountain palette (sage greens, slate, larch brown, soft white), gentle contrast, real film-like grain, believable as a real photograph, no AI teal-and-orange grading, no glossy hyper-detail. Output: 1:1 aspect ratio, 2400 x 2400 pixels or larger, highest quality.
 Avoid: text, letters, signage, logos, brand names, watermarks, borders, CGI or 3D render look, oversaturation, HDR halos, heavy vignetting, lens flare, tilted horizon, warped buildings, extra limbs or fingers, distorted animals, AI artefacts.
 ```
 

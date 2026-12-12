@@ -291,26 +291,6 @@ export const IMG: Record<string, ImgEntry> = {
   ],
   "lq": "data:image/webp;base64,UklGRswAAABXRUJQVlA4IMAAAADQBQCdASoYAB4APu1aqE2ppKOiN/VYATAdiWUAuDBBmVT93aNHK4O5trMXFSFZUhaFc6beJ7QAAP7jYcKNvu+H1KAsZ1UfSvS8yNDR6rVYwwa6eMUIguqc7EFwt21OwH5J9Sral08fc4jwOLOKunfuxNU3tnNe2twWF7TZ2SCHnXRYdY4nTpMXrTlYhx4lODh2vsZl/tdpNxO7oMmrd7oocq+RPw71dREy3WKJnV7ws3Pu8uG4fbR+TC2JA6wAAAA="
  },
- "30-polaroid-children-sheep": {
-  "w": 1024,
-  "h": 1024,
-  "v": "fe2e792a",
-  "s": [
-   640,
-   1024
-  ],
-  "lq": "data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAABwBQCdASoYABgAPu1qrFCppaQiqAqpMB2JZQDI2agAzxbG7TDpDSxsWDD6ZBPDmEqS/D2AAP7g1qSN60YDu8aPq34d2CJGN8esL+n6fN5G5FmupNDdha16IywTiH8ekrBycGu3h5s9tt09yf+EKMNnoFzjlFBcfGJPa7UdOHs64gVZcJ2VkE4Yhx3vgjzAcKVD9idDMLllP1oAAAA="
- },
- "31-polaroid-dog-jetty": {
-  "w": 1024,
-  "h": 1024,
-  "v": "71e941b8",
-  "s": [
-   640,
-   1024
-  ],
-  "lq": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADwBACdASoYABgAPu1or1CppaQiqAqpMB2JQBUegigr+TczYt9GKZytCBa5IygLNgAA/urH4pRARTN92g3TmoG3qUVhbMxOudofcRRlhYV8jkAqIaqz6jxUlu6tILsRx8lLM5H13/3JcA4ZihvjizTrlag0j4pRrzHcvuJ4gnymzm+eB2lctT3q0qttT8Ck1sb5KsbxqPn4geAA"
- },
  "footer": {
   "w": 1920,
   "h": 1072,

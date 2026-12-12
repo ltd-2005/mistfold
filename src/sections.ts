@@ -397,21 +397,6 @@ function activities() {
   $$('.act').forEach((a, i) => enter(a, { y: 90, opacity: 0, rotate: i % 2 ? 2 : -2, duration: 1.2, ease: 'expo.out' }, a, .92));
 }
 
-/* ---------- guestbook: notes drop onto the board, drag to move ---------- */
-function guestbook() {
-  const items = $$('.note, .polaroid');
-  let z = 10;
-  if (fine) items.forEach(n => {
-    let sx = 0, sy = 0, ox = 0, oy = 0, drag = false;
-    n.addEventListener('pointerdown', e => { drag = true; n.setPointerCapture(e.pointerId); sx = e.clientX - ox; sy = e.clientY - oy; n.style.zIndex = String(++z); n.classList.add('lift'); });
-    n.addEventListener('pointermove', e => { if (!drag) return; ox = e.clientX - sx; oy = e.clientY - sy; n.style.translate = `${ox}px ${oy}px`; });
-    const up = () => { drag = false; n.classList.remove('lift'); };
-    n.addEventListener('pointerup', up); n.addEventListener('pointercancel', up);
-  });
-  if (!motion) return;
-  enter(items, { y: -80, rotate: (i: number) => (i % 2 ? 14 : -14), opacity: 0, duration: 1, ease: 'back.out(1.5)', stagger: { each: .07, from: 'random' } }, '#board', .80);
-}
-
 /* ---------- getting here ---------- */
 function visit() {
   const max = Math.max(...TRAVEL.map(t => t[1]));
@@ -509,7 +494,7 @@ function footer() {
 }
 
 export function setupSections() {
-  visit(); roller(); cabins(); farm(); kitchen(); day(); seasons(); activities(); guestbook(); faq(); booking(); footer();
+  visit(); roller(); cabins(); farm(); kitchen(); day(); seasons(); activities(); faq(); booking(); footer();
   if (motion) {
     pictureReveals();
     fontsReady().then(() => {
