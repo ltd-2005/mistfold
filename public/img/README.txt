@@ -29,8 +29,6 @@ Drop the photos here, named exactly like this (JPG, see photo-prompts.md for siz
 27-road-hairpins.jpg
 28-pickup-land-rover.jpg
 29-faq-boots-porch.jpg
-30-polaroid-children-sheep.jpg
-31-polaroid-dog-jetty.jpg
 32-og-share.jpg
 
 Hero and season photos of the balcony view (see hero-photo-prompts.md):
