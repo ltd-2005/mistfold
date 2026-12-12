@@ -202,47 +202,32 @@ function cabins() {
   void wrap;
 }
 
-/* ---------- farm: the band opens like a card, panels widen ---------- */
+/* ---------- farm: cards share a row; the hovered one opens, the rest make room ---------- */
 function farm() {
-  const pans = $$('#acc .pan');
-  const open = (p: HTMLElement) => pans.forEach(q => { const on = q === p; q.classList.toggle('on', on); q.setAttribute('aria-expanded', String(on)); });
-  pans.forEach(p => {
-    p.addEventListener('click', () => open(p));
-    if (fine) p.addEventListener('mouseenter', () => open(p));
-    p.addEventListener('focus', () => { if (!matchMedia('(max-width:900px)').matches) open(p); });
-  });
-  // while the panels are within two screens, keep them on their own GPU layers, so the very first hover is as smooth as the rest
-  const acc = $('#acc');
-  new IntersectionObserver(es => acc.classList.toggle('warm', es[es.length - 1].isIntersecting), { rootMargin: '200% 0px' }).observe(acc);
-
-  // Warm-up: play the expand/collapse through every panel while the section is off screen, so layout, font widths and photo
-  // decoding are already hot at the first hover. Runs on idle after load, and again just before the section scrolls into view.
-  // It stops at once if the visitor reaches the section or touches a panel.
-  let inView = false, touched = false, pointed = false, running = false, passes = 0;
-  const stop = () => { touched = pointed = true; };
-  pans.forEach(p => { p.addEventListener('pointerenter', stop); p.addEventListener('pointerdown', stop); p.addEventListener('focus', stop); });
-  new IntersectionObserver(es => { inView = es[es.length - 1].isIntersecting; if (inView) touched = true; }).observe(acc);
-  const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
-  const frame = () => new Promise<void>(r => requestAnimationFrame(() => r()));
-  const warmUp = async () => {
-    if (running || touched || inView || passes >= 2) return;
-    running = true; passes++;
-    const home = pans.find(p => p.classList.contains('on')) || pans[0];
-    const order = pans.filter(p => p !== home).concat(home);
-    for (const p of order) {
-      if (touched || inView) { running = false; if (!pointed) open(home); return; }
-      open(p); await frame(); await wait(passes === 1 ? 420 : 260);
-    }
-    running = false;
+  const acc = $('#acc'), pans = $$('#acc .pan');
+  const narrow = matchMedia('(max-width:900px)');
+  const set = (p: HTMLElement | null) => {
+    pans.forEach(q => { const on = q === p; q.classList.toggle('on', on); q.setAttribute('aria-expanded', String(on)); });
+    acc.classList.toggle('has-on', !!p && !narrow.matches);
   };
-  const afterPhotos = () => Promise.all(pans.map(p => { const im = p.querySelector<HTMLImageElement>('.ph img'); return im ? im.decode().catch(() => {}) : Promise.race([wait(4000)]); }));
-  const ready = () => ((document as any).fonts?.ready ?? Promise.resolve()).then(() => Promise.race([afterPhotos(), wait(9000)]));
-  const begin = () => ready().then(() => (window as any).requestIdleCallback ? (window as any).requestIdleCallback(warmUp, { timeout: 3000 }) : setTimeout(warmUp, 300));
-  document.readyState === 'complete' ? begin() : addEventListener('load', begin, { once: true });
-  new IntersectionObserver(es => { if (es[es.length - 1].isIntersecting) { const go = () => { if (!running) warmUp(); else setTimeout(go, 120); }; go(); } }, { rootMargin: '120% 0px 0px 0px' }).observe(acc);
+  pans.forEach(p => {
+    if (fine) p.addEventListener('pointerenter', () => { if (!narrow.matches) set(p); });
+    p.addEventListener('click', () => set(narrow.matches && p.classList.contains('on') ? null : p));
+    p.addEventListener('focus', () => set(p));
+  });
+  // on a wide screen the row rests with every card narrow; the pointer leaving the row (or focus leaving it) closes the open card
+  acc.addEventListener('pointerleave', () => { if (!narrow.matches && fine) set(null); });
+  acc.addEventListener('focusout', e => { if (!narrow.matches && !acc.contains(e.relatedTarget as Node | null)) set(null); });
+  const sync = () => set(narrow.matches ? pans[0] : null);
+  sync(); narrow.addEventListener('change', sync);
+
+  // While the row is within two screens its photos, text and clip windows stay on their own GPU layers (.warm),
+  // and the display font is loaded, so the very first hover costs nothing. The photos themselves are fetched,
+  // decoded and cached right after the hero (see photos.ts), at the size the open card needs.
+  new IntersectionObserver(es => acc.classList.toggle('warm', es[es.length - 1].isIntersecting), { rootMargin: '200% 0px' }).observe(acc);
   if (!motion) return;
   if (!compact) gsap.fromTo('#farm', { clipPath: 'inset(0% 5% 0% 5% round 28px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: '#farm', start: 'top 95%', end: 'top 10%', scrub: .6 } });
-  enter('#acc .pan', { y: 120, opacity: 0, stagger: .08, duration: 1.2, ease: 'expo.out' }, '#acc', .85);
+  enter('#acc > *', { y: 120, opacity: 0, stagger: .08, duration: 1.2, ease: 'expo.out' }, '#acc', .85);
 }
 
 /* ---------- kitchen menu card ---------- */
